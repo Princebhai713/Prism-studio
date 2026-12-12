@@ -27,7 +27,7 @@ export async function RecentBlogs() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {blogs.map((post) => (
             <Link key={post.id} href={`/blog/${post.slug}`} className="group h-full">
-                <Card className="h-full overflow-hidden bg-white border-slate-200 hover:shadow-xl transition-all duration-500 rounded-3xl flex flex-col">
+                <Card className="h-full overflow-hidden bg-white border-slate-200 hover:shadow-xl transition-all duration-500 rounded-lg flex flex-col">
                   <div className="relative h-56 overflow-hidden">
                     <Image
                       src={post.image_url || '/android-chrome-512x512.png'}

@@ -5,7 +5,7 @@
 export async function sendEmail({ to, subject, htmlContent }: { to: string | string[]; subject: string; htmlContent: string }) {
   const apiKey = process.env.BREVO_API_KEY;
   const senderEmail = process.env.BREVO_SENDER_EMAIL || 'noreply@mintx.online';
-  const senderName = process.env.BREVO_SENDER_NAME || 'Prism Studio';
+  const senderName = process.env.BREVO_SENDER_NAME || 'Prism Web Studio';
 
   if (!apiKey) {
     console.warn('[Brevo Lib] WARNING: BREVO_API_KEY is missing. Skipping email dispatch.');

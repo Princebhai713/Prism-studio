@@ -37,7 +37,7 @@ export async function Services() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.length > 0 ? services.map((s, idx) => (
-            <Card key={idx} className="flex flex-col bg-white border-slate-200 p-8 rounded-xl h-full shadow-none hover:border-slate-400 transition-colors">
+            <Card key={idx} className="flex flex-col bg-white border-slate-200 p-8 rounded-lg h-full shadow-none hover:border-slate-400 transition-colors">
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center text-primary">
                   <div className="w-6 h-6 [&>svg]:w-full [&>svg]:h-full">

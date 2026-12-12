@@ -30,44 +30,48 @@ export default function SystemNodeAccess() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0B0F1A] text-white">
+    <div className="min-h-screen bg-neutral-950 text-white">
       <section className="pt-32 pb-16 px-6 flex flex-col items-center justify-center text-center">
-        <div className="max-w-2xl bg-white/[0.02] border border-slate-300 p-12 rounded-[3rem] shadow-2xl backdrop-blur-3xl space-y-10">
-          <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto border border-primary/20">
-            <ShieldCheck className="text-primary" size={48} />
+        <div className="max-w-2xl bg-neutral-900/80 border border-neutral-800 p-8 sm:p-12 rounded-lg shadow-2xl space-y-10">
+          <div className="w-20 h-20 bg-neutral-800 rounded-lg flex items-center justify-center mx-auto border border-neutral-700">
+            <ShieldCheck className="text-white" size={40} />
           </div>
-          
+
           <div className="space-y-4">
-            <h1 className="text-4xl font-bold font-headline tracking-tighter">Hardware Node Authorization</h1>
-            <p className="text-slate-600 leading-relaxed font-medium">
-              Initialize secure node deactivation to prevent identity leakage into the primary analytics cluster. 
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Hardware Node Authorization
+            </h1>
+            <p className="text-neutral-300 leading-relaxed font-medium">
+              Initialize secure node deactivation to prevent identity leakage into the primary analytics cluster.
               This hardware will be marked as an internal development environment.
             </p>
           </div>
 
           {isDone ? (
-            <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-bold animate-in zoom-in-95 duration-500">
+            <div className="p-6 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-bold animate-in zoom-in-95 duration-500">
               IDENTITY LAYER: MASKED
-              <p className="text-[10px] text-emerald-500/60 mt-2 font-mono uppercase tracking-widest">Protocol synchronized with core.</p>
+              <p className="text-xs text-emerald-200/80 mt-2 font-mono uppercase tracking-widest">
+                Protocol synchronized with core.
+              </p>
             </div>
           ) : (
-            <Button 
-              onClick={handleDeactivate} 
+            <Button
+              onClick={handleDeactivate}
               disabled={isProcessing}
-              className="bg-primary hover:bg-primary/90 rounded-full px-12 h-16 font-bold w-full text-xl shadow-2xl shadow-primary/20 transition-all hover:scale-105"
+              className="bg-white text-neutral-950 hover:bg-neutral-200 rounded-lg px-12 h-14 font-bold w-full text-lg shadow-sm transition-colors"
             >
-              {isProcessing ? <Loader2 className="animate-spin" /> : "Deactivate Node ID"}
+              {isProcessing ? <Loader2 className="animate-spin text-neutral-950" /> : 'Deactivate Node ID'}
             </Button>
           )}
-          
-          <div className="flex items-start gap-3 text-left p-4 rounded-xl bg-white/5 border border-white/5">
-            <Info size={16} className="text-primary mt-1 shrink-0" />
-            <p className="text-[11px] text-slate-500 italic">
+
+          <div className="flex items-start gap-3 text-left p-4 rounded-lg bg-neutral-900 border border-neutral-800">
+            <Info size={16} className="text-neutral-300 mt-0.5 shrink-0" />
+            <p className="text-xs text-neutral-400 leading-relaxed">
               Authorization requires master console verification. If you clear local cache, this hardware node will re-appear in the traffic intelligence layer.
             </p>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

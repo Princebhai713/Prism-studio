@@ -80,7 +80,7 @@ Website koi kharcha nahi hai, yeh aapke showroom ka sabse sasta aur sabse tez sa
     title: 'Top 7 Reasons Why Retailers in Gorakhpur Need an Online Store in 2026',
     excerpt: 'Discover why Golghar and Buxipur shop owners are launching independent Next.js eCommerce websites with UPI ordering and same-day delivery.',
     category: 'Local E-Commerce',
-    image_url: 'https://images.unsplash.com/photo-1556742049-0a67e557224f?q=80&w=800&auto=format&fit=crop',
+    image_url: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop',
     published_at: '2026-10-12T10:00:00.000Z',
     author_name: 'Satyarth Maurya',
     meta_title: '7 Reasons Gorakhpur Retailers Need an Online Store (2026 Guide)',
@@ -562,13 +562,31 @@ Whether you are building a B2B SaaS dashboard, an e-commerce platform, or a cust
   }
 ];
 
+const DEAD_BLOG_IMAGE_FRAGMENT = 'photo-1556742049-0a67e557224f';
+const VERIFIED_BLOG_IMAGE_URL =
+  'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop';
+
+function normalizeBlogRow(row: any) {
+  if (!row) return row;
+  const rawImage = typeof row.image_url === 'string' ? row.image_url.trim() : '';
+  const safeImageUrl =
+    rawImage && !rawImage.includes(DEAD_BLOG_IMAGE_FRAGMENT)
+      ? rawImage
+      : VERIFIED_BLOG_IMAGE_URL;
+
+  return {
+    ...row,
+    image_url: safeImageUrl,
+  };
+}
+
 export async function getBlogs() {
   try {
     const res = await query("SELECT * FROM blogs WHERE status = 'published' ORDER BY published_at DESC");
     if (res.rows.length === 0) {
       return DEFAULT_BLOGS;
     }
-    return res.rows;
+    return res.rows.map(normalizeBlogRow);
   } catch (error) {
     console.error('getBlogs Error:', error);
     return DEFAULT_BLOGS;
@@ -603,7 +621,7 @@ export async function getBlogBySlug(slug: string) {
     const targetSlug = aliasMap[cleanSlug] || cleanSlug;
 
     let res = await query('SELECT * FROM blogs WHERE slug = $1 OR slug = $2 OR id::text = $1', [cleanSlug, targetSlug]);
-    if (res.rows.length > 0) return res.rows[0];
+    if (res.rows.length > 0) return normalizeBlogRow(res.rows[0]);
 
     // Fallback to DEFAULT_BLOGS array
     const found = DEFAULT_BLOGS.find(b => b.slug === targetSlug || b.slug === cleanSlug || b.id.toString() === cleanSlug);
@@ -844,20 +862,56 @@ const DEFAULT_PROJECTS = [
   }
 ];
 
+const DEFAULT_PROJECT_IMAGE_FALLBACK =
+  'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop';
+
+function normalizeTechStack(techStack: unknown, fallback: string[] = []): string[] {
+  if (Array.isArray(techStack)) {
+    return techStack.map((item) => String(item).trim()).filter(Boolean);
+  }
+  if (typeof techStack === 'string') {
+    const trimmed = techStack.trim();
+    if (!trimmed) return fallback;
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return parsed.map((item) => String(item).trim()).filter(Boolean);
+      }
+    } catch {
+      // Fallback for comma-separated values in legacy DB rows
+    }
+    const split = trimmed.split(',').map((item) => item.trim()).filter(Boolean);
+    return split.length > 0 ? split : fallback;
+  }
+  return fallback;
+}
+
+function normalizeProjectRow(row: any) {
+  const match = DEFAULT_PROJECTS.find(
+    (d) => d.slug === row.slug || d.title === row.title
+  );
+  const rawImage = typeof row.image_url === 'string' ? row.image_url.trim() : '';
+  const safeImageUrl =
+    rawImage && !rawImage.includes('"')
+      ? rawImage
+      : match?.image_url || DEFAULT_PROJECT_IMAGE_FALLBACK;
+  const rawLiveUrl = typeof row.live_url === 'string' ? row.live_url.trim() : '';
+
+  return {
+    ...row,
+    image_url: safeImageUrl,
+    live_url: rawLiveUrl || match?.live_url,
+    tech_stack: normalizeTechStack(row.tech_stack, match?.tech_stack || []),
+  };
+}
+
 export async function getProjects() {
   try {
     const res = await query('SELECT * FROM projects ORDER BY created_at DESC');
     if (res.rows.length === 0) {
       return DEFAULT_PROJECTS;
     }
-    return res.rows.map(row => {
-      const match = DEFAULT_PROJECTS.find(d => d.slug === row.slug || d.title === row.title);
-      return {
-        ...row,
-        image_url: row.image_url || match?.image_url || 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop',
-        live_url: row.live_url || match?.live_url,
-      };
-    });
+    return res.rows.map(normalizeProjectRow);
   } catch (error) { 
     console.error('getProjects Error:', error);
     return DEFAULT_PROJECTS; 
@@ -870,13 +924,7 @@ export async function getProjectBySlug(slug: string) {
     const cleanSlug = slug.toLowerCase().trim();
     const res = await query('SELECT * FROM projects WHERE slug = $1 OR id::text = $1', [cleanSlug]);
     if (res.rows.length > 0) {
-      const row = res.rows[0];
-      const match = DEFAULT_PROJECTS.find(d => d.slug === row.slug || d.title === row.title);
-      return {
-        ...row,
-        image_url: row.image_url || match?.image_url || 'https://i.ibb.co/Qvdv5wQZ/Umid-Commerce-Showcase.png" alt="Umid-Commerce-Showcase',
-        live_url: row.live_url || match?.live_url,
-      };
+      return normalizeProjectRow(res.rows[0]);
     }
     
     // Fallback to DEFAULT_PROJECTS array

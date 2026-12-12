@@ -38,7 +38,7 @@ export function FAQ() {
 
       <Accordion type="single" collapsible className="w-full space-y-4">
         {FAQS.map((faq, idx) => (
-          <AccordionItem key={idx} value={`item-${idx}`} className="border rounded-2xl px-6 py-2 border-slate-200 bg-slate-50">
+          <AccordionItem key={idx} value={`item-${idx}`} className="border rounded-lg px-6 py-2 border-slate-200 bg-slate-50">
             <AccordionTrigger className="text-lg font-bold text-slate-900 hover:no-underline hover:text-primary transition-colors">
               {faq.q}
             </AccordionTrigger>

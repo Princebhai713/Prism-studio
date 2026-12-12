@@ -4,29 +4,29 @@ import { ShieldCheck } from 'lucide-react';
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white text-neutral-950">
       
       <div className="pt-32 pb-16 px-6 max-w-5xl mx-auto">
-        <header className="border-b-2 border-slate-900 pb-12 mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+        <header className="border-b-2 border-neutral-950 pb-12 mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
           <div className="flex-1 space-y-6">
-            <h1 className="font-headline text-4xl md:text-6xl font-bold text-slate-900 mb-6 uppercase tracking-tight">
-              🔐 PRIVACY POLICY
+            <h1 className="text-4xl md:text-6xl font-bold text-neutral-950 mb-6 uppercase tracking-tight">
+              PRIVACY POLICY
             </h1>
             <div className="space-y-2">
-              <p className="text-primary font-bold text-xl">
+              <p className="text-neutral-950 font-bold text-xl">
                 Prism Web Studio | Master Identity Protection Protocol
               </p>
-              <p className="text-slate-500 text-sm font-medium">
+              <p className="text-neutral-600 text-sm font-medium">
                 Last Updated: August 2026 | Version 6.0
               </p>
             </div>
           </div>
         </header>
 
-        <section className="space-y-20 font-body leading-relaxed text-slate-700">
+        <section className="space-y-20 leading-relaxed text-neutral-700">
           
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               1. Introduction
             </h2>
             <div className="space-y-6 text-lg">
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               2. Information Collection
             </h2>
             <div className="space-y-6 text-lg">
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               3. How We Use Your Data
             </h2>
             <div className="space-y-6 text-lg">
@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div id="cookies" className="space-y-8 animate-in fade-in duration-500 scroll-mt-24">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               4. Cookies & Tracking Technologies
             </h2>
             <div className="space-y-6 text-lg">
@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               5. Data Sharing & Third-Parties
             </h2>
             <div className="space-y-6 text-lg">
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               6. Your Rights (GDPR/CCPA)
             </h2>
             <div className="space-y-6 text-lg">
@@ -98,7 +98,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               7. Contact Information
             </h2>
             <div className="space-y-6 text-lg">
@@ -109,17 +109,17 @@ export default function PrivacyPolicyPage() {
             </div>
           </div>
 
-          <div className="pt-24 border-t-2 border-slate-100 flex flex-col items-center text-center gap-6 opacity-60">
-            <div className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.3em] text-slate-500 bg-slate-100 px-6 py-2 rounded-full">
-              <ShieldCheck size={14} className="text-primary" /> Identity Protection Protocol Activated
+          <div className="pt-16 border-t border-neutral-200 flex flex-col items-center text-center gap-6">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-neutral-700 bg-neutral-50 border border-neutral-200 px-6 py-2.5 rounded-lg">
+              <ShieldCheck size={14} className="text-neutral-950" /> Identity Protection Protocol Activated
             </div>
-            <p className="text-[13px] max-w-2xl leading-relaxed italic">
+            <p className="text-sm text-neutral-600 max-w-2xl leading-relaxed">
               This document represents our primary commitment to data governance. 
               Our internal 'Security Engine' ensures that your digital identity remains protected across all interactions.
             </p>
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

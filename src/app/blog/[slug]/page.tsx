@@ -20,12 +20,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!post) {
     return {
-      title: 'Article Not Found | Prism Web Studio',
+      title: 'Article Not Found',
       description: 'The requested article could not be found.',
     };
   }
 
-  const title = post.meta_title || `${post.title} | Prism Web Studio`;
+  const title = post.meta_title || post.title;
   const description = post.meta_description || post.excerpt;
   const canonicalUrl = `https://prismwebstudio.mintx.online/blog/${post.slug}`;
   const ogImage = post.image_url || 'https://prismwebstudio.mintx.online/og-image.png';

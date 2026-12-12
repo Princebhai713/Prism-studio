@@ -32,7 +32,7 @@ export function Process() {
                 <div className="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white shadow-md z-10" />
                 
                 <div className={`flex-1 ${idx % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                  <div className={`p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:shadow-md transition-all duration-300 max-w-md mx-auto ${idx % 2 === 0 ? 'md:mr-0' : 'md:ml-0'}`}>
+                  <div className={`p-8 rounded-lg bg-slate-50 border border-slate-100 hover:shadow-md transition-all duration-300 max-w-md mx-auto ${idx % 2 === 0 ? 'md:mr-0' : 'md:ml-0'}`}>
                     <span className="text-primary font-bold text-lg">0{idx + 1}</span>
                     <h3 className="font-headline text-2xl font-bold mt-2 mb-3 text-slate-900">{s.title}</h3>
                     <p className="text-slate-500 text-sm leading-relaxed">{s.desc}</p>

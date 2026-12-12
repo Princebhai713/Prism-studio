@@ -4,29 +4,29 @@ import { Scale } from 'lucide-react';
 
 export default function TermsAndConditionsPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white text-neutral-950">
       
       <div className="pt-32 pb-16 px-6 max-w-5xl mx-auto">
-        <header className="border-b-2 border-slate-900 pb-12 mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+        <header className="border-b-2 border-neutral-950 pb-12 mb-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
           <div className="flex-1 space-y-6">
-            <h1 className="font-headline text-4xl md:text-6xl font-bold text-slate-900 mb-6 uppercase tracking-tight">
-              📜 TERMS & CONDITIONS
+            <h1 className="text-4xl md:text-6xl font-bold text-neutral-950 mb-6 uppercase tracking-tight">
+              TERMS & CONDITIONS
             </h1>
             <div className="space-y-2">
-              <p className="text-primary font-bold text-xl">
+              <p className="text-neutral-950 font-bold text-xl">
                 Prism Web Studio | Master Service Agreement Protocol
               </p>
-              <p className="text-slate-500 text-sm font-medium">
+              <p className="text-neutral-600 text-sm font-medium">
                 Last Updated: August 2026 | Version 4.0
               </p>
             </div>
           </div>
         </header>
 
-        <section className="space-y-20 font-body leading-relaxed text-slate-700">
+        <section className="space-y-20 leading-relaxed text-neutral-700">
           
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               1. Introduction
             </h2>
             <div className="space-y-6 text-lg">
@@ -38,7 +38,7 @@ export default function TermsAndConditionsPage() {
           </div>
 
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               2. Service Scope and Deliverables
             </h2>
             <div className="space-y-6 text-lg">
@@ -50,19 +50,19 @@ export default function TermsAndConditionsPage() {
           </div>
 
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               3. Payment Terms and Financial Obligations
             </h2>
             <div className="space-y-6 text-lg">
               <p>To initiate any project, Prism Web Studio requires an upfront mobilization deposit, typically standardizing at 50% of the total project cost. This deposit secures your position in our development queue and covers the initial phases of strategic planning, wireframing, and architecture design. This initial deposit is strictly non-refundable once our team has commenced active work on your project.</p>
               <p>The remaining balance of the project cost will be tied to specific, predetermined milestones outlined in the SOW. Most commonly, a secondary payment is required upon approval of the visual design, and the final balance must be cleared before the project is deployed to a live, public-facing server. We strictly adhere to this policy: no final code or live deployments will be released until all financial obligations are met in full.</p>
-              <p>We accept various modern payment methods for your convenience, including major credit cards, direct bank transfers, and select cryptocurrency payments for international clients. All invoices are issued with a strict 7-day payment window. Failure to clear invoices within this timeframe may result in an immediate pause on all project development until the outstanding balance is resolved.</p>
+              <p>We accept various modern payment methods for your convenience, including UPI, NEFT/RTGS bank transfers, Razorpay/Cards, and international wire transfers. All invoices are issued with a strict 7-day payment window. Failure to clear invoices within this timeframe may result in an immediate pause on all project development until the outstanding balance is resolved.</p>
               <p>In the event of a project cancellation initiated by the client after work has begun, you will be billed for the hours logged and resources expended up to the exact point of cancellation. If the calculated cost of the completed work exceeds the initial deposit, an invoice for the difference will be issued. Any completed design assets or code will remain the property of Prism Web Studio until the final cancellation invoice is paid.</p>
             </div>
           </div>
 
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               4. Intellectual Property Rights
             </h2>
             <div className="space-y-6 text-lg">
@@ -74,7 +74,7 @@ export default function TermsAndConditionsPage() {
           </div>
 
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               5. Warranties and Limitation of Liability
             </h2>
             <div className="space-y-6 text-lg">
@@ -86,7 +86,7 @@ export default function TermsAndConditionsPage() {
           </div>
 
           <div className="space-y-8 animate-in fade-in duration-500">
-            <h2 className="text-3xl font-bold text-slate-900 border-l-8 border-primary pl-6 py-1">
+            <h2 className="text-3xl font-bold text-neutral-950 border-l-8 border-neutral-950 pl-6 py-1">
               6. Contact Information
             </h2>
             <div className="space-y-6 text-lg">
@@ -97,17 +97,17 @@ export default function TermsAndConditionsPage() {
             </div>
           </div>
 
-          <div className="pt-24 border-t-2 border-slate-100 flex flex-col items-center text-center gap-6 opacity-60">
-            <div className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.3em] text-slate-500 bg-slate-100 px-6 py-2 rounded-full">
-              <Scale size={14} className="text-primary" /> Agency Governance Protocol Activated
+          <div className="pt-16 border-t border-neutral-200 flex flex-col items-center text-center gap-6">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-neutral-700 bg-neutral-50 border border-neutral-200 px-6 py-2.5 rounded-lg">
+              <Scale size={14} className="text-neutral-950" /> Agency Governance Protocol Activated
             </div>
-            <p className="text-[13px] max-w-2xl leading-relaxed italic">
+            <p className="text-sm text-neutral-600 max-w-2xl leading-relaxed">
               This master agreement represents our legal commitment to service excellence. 
               By engaging with Prism Web Studio, you authorize our technical and creative teams to operate within these predefined protocols.
             </p>
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

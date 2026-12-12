@@ -27,7 +27,7 @@ export async function Projects() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.length > 0 ? projects.map((p) => (
-            <Card key={p.id} className="group overflow-hidden bg-white border-slate-200 hover:shadow-xl transition-all duration-500 rounded-3xl h-full flex flex-col">
+            <Card key={p.id} className="group overflow-hidden bg-white border-slate-200 hover:shadow-xl transition-all duration-500 rounded-lg h-full flex flex-col">
               <div className="relative h-64 overflow-hidden">
                 <Image
                   src={p.image_url || '/android-chrome-512x512.png'}

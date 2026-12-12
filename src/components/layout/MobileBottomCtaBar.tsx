@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Phone, MessageSquare } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 
 export function MobileBottomCtaBar() {
   return (
@@ -13,10 +14,10 @@ export function MobileBottomCtaBar() {
         {/* Direct Call Button */}
         <a
           href="tel:+918601825502"
-          className="flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm active:scale-95 transition"
+          className="flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-lg bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-bold shadow-sm active:scale-95 transition"
           aria-label="Direct Phone Call to Prism Web Studio"
         >
-          <Phone className="w-4 h-4 text-blue-400 shrink-0" />
+          <Phone className="w-4 h-4 text-white shrink-0" />
           <span>Call Now</span>
         </a>
 
@@ -25,10 +26,10 @@ export function MobileBottomCtaBar() {
           href="https://wa.me/918601825502?text=Hello%20Prism%20Web%20Studio,%20I%20am%20interested%20in%20a%20website%20consultation"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm active:scale-95 transition"
+          className="flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm active:scale-95 transition"
           aria-label="Chat with Prism Web Studio on WhatsApp"
         >
-          <MessageSquare className="w-4 h-4 shrink-0" />
+          <WhatsAppIcon className="w-4 h-4 shrink-0" />
           <span>WhatsApp</span>
         </a>
       </div>

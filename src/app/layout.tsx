@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import Script from 'next/script';
 import './globals.css';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import MobileBottomCtaBar from '@/components/layout/MobileBottomCtaBar';
 import { Toaster } from '@/components/ui/toaster';
+import { AnalyticsTracker } from '@/components/analytics/AnalyticsTracker';
 import { Analytics } from '@vercel/analytics/next';
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -99,7 +102,7 @@ const jsonLdLocalBusiness = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: 'Prism Web Studio',
-  alternateName: 'Prism Studio Gorakhpur',
+  alternateName: 'Prism Web Studio Gorakhpur',
   url: 'https://prismwebstudio.mintx.online',
   logo: 'https://prismwebstudio.mintx.online/favicon.ico',
   image: 'https://prismwebstudio.mintx.online/og-image.png',
@@ -216,12 +219,36 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdLocalBusiness) }}
         />
       </head>
-      <body className="min-h-screen bg-white text-slate-900 font-sans antialiased flex flex-col justify-between selection:bg-blue-100 selection:text-blue-900">
+      <body className="min-h-screen bg-white text-neutral-900 font-sans antialiased flex flex-col justify-between selection:bg-neutral-900 selection:text-white">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-P8VSMTB2"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+          `}
+        </Script>
+        <Script
+          id="gtm-loader"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P8VSMTB2"
+          strategy="afterInteractive"
+        />
         <Navbar />
         <main className="flex-1 pb-16 md:pb-0">{children}</main>
         <Footer />
         <MobileBottomCtaBar />
         <Toaster />
+        <Suspense fallback={null}>
+          <AnalyticsTracker />
+        </Suspense>
         <Analytics />
       </body>
     </html>

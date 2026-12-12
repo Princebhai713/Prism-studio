@@ -44,7 +44,7 @@ export function WhyChooseUs() {
           {REASONS.map((r, idx) => (
             <div key={idx} className="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:shadow-md transition-all duration-300 h-full flex flex-col">
               <div className="flex items-center gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary shadow-sm border border-slate-100">
+                <div className="shrink-0 w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primary shadow-sm border border-slate-100">
                   <div className="w-6 h-6 [&>svg]:w-full [&>svg]:h-full">
                     {r.icon}
                   </div>

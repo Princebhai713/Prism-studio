@@ -87,7 +87,7 @@ export default function WebsiteDesignerGorakhpur() {
   };
 
   return (
-    <div className="w-full bg-white text-slate-900">
+    <div className="w-full bg-white text-neutral-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(designerSchema) }}
@@ -98,56 +98,56 @@ export default function WebsiteDesignerGorakhpur() {
       />
 
       {/* HERO SECTION */}
-      <section className="pt-20 pb-16 bg-gradient-to-b from-slate-50 to-white border-b border-slate-100">
+      <section className="pt-20 pb-16 bg-neutral-50/50 border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100 border border-neutral-300 text-neutral-800 text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-neutral-950" />
               <span>Modern Aesthetics & Conversion-Driven UI/UX</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
-              Premier Website Designer in <span className="text-purple-600">Gorakhpur</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-neutral-950 tracking-tight leading-[1.15]">
+              Premier Website Designer in <span className="underline decoration-neutral-400 underline-offset-8">Gorakhpur</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-neutral-600 leading-relaxed max-w-3xl mx-auto">
               We design elegant, high-impact digital experiences that transform visitors into loyal paying customers. Zero cookie-cutter templates—pure, custom-crafted visual excellence.
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                href="/contact"
-                className="w-full sm:w-auto px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl shadow-lg shadow-purple-500/20 transition-all flex items-center justify-center gap-2 group"
+                href="/contact?type=project"
+                className="w-full sm:w-auto px-8 py-4 bg-neutral-950 hover:bg-neutral-800 text-white font-bold rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 group"
               >
                 <span>Request Custom UI Design</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <a
                 href="tel:+918601825502"
-                className="w-full sm:w-auto px-8 py-4 bg-white border border-slate-200 hover:border-slate-300 text-slate-800 font-bold rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-4 bg-white border border-neutral-300 hover:border-neutral-950 text-neutral-900 font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-2"
               >
-                <Phone className="w-4 h-4 text-purple-600" />
+                <Phone className="w-4 h-4 text-neutral-950" />
                 <span>Call: +91 86018 25502</span>
               </a>
             </div>
 
             {/* Design Metric Badges */}
             <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto text-left">
-              <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-sm">
-                <div className="text-2xl font-black text-purple-600">100%</div>
-                <div className="text-xs text-slate-500 font-medium">Bespoke Design</div>
+              <div className="p-4 bg-white border border-neutral-200 rounded-lg shadow-sm">
+                <div className="text-2xl font-black text-neutral-950">100%</div>
+                <div className="text-xs text-neutral-500 font-medium">Bespoke Design</div>
               </div>
-              <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-sm">
-                <div className="text-2xl font-black text-purple-600">Mobile-First</div>
-                <div className="text-xs text-slate-500 font-medium">Responsive Layouts</div>
+              <div className="p-4 bg-white border border-neutral-200 rounded-lg shadow-sm">
+                <div className="text-2xl font-black text-neutral-950">Mobile-First</div>
+                <div className="text-xs text-neutral-500 font-medium">Responsive Layouts</div>
               </div>
-              <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-sm">
-                <div className="text-2xl font-black text-purple-600">3.4x</div>
-                <div className="text-xs text-slate-500 font-medium">Conversion Lift</div>
+              <div className="p-4 bg-white border border-neutral-200 rounded-lg shadow-sm">
+                <div className="text-2xl font-black text-neutral-950">3.4x</div>
+                <div className="text-xs text-neutral-500 font-medium">Conversion Lift</div>
               </div>
-              <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-sm">
-                <div className="text-2xl font-black text-purple-600">Figma</div>
-                <div className="text-xs text-slate-500 font-medium">Interactive Mockups</div>
+              <div className="p-4 bg-white border border-neutral-200 rounded-lg shadow-sm">
+                <div className="text-2xl font-black text-neutral-950">Figma</div>
+                <div className="text-xs text-neutral-500 font-medium">Interactive Mockups</div>
               </div>
             </div>
           </div>
@@ -155,80 +155,80 @@ export default function WebsiteDesignerGorakhpur() {
       </section>
 
       {/* DESIGN PHILOSOPHY */}
-      <section className="py-20 bg-white border-b border-slate-100">
+      <section className="py-20 bg-white border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-purple-600">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-neutral-700 bg-neutral-100 px-3 py-1 rounded-full border border-neutral-300">
               The Prism Design Standard
-            </h2>
-            <h3 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-neutral-950 tracking-tight">
               Design That Doesn’t Just Look Good—It Sells
-            </h3>
-            <p className="text-slate-600 text-base md:text-lg">
+            </h2>
+            <p className="text-neutral-600 text-base md:text-lg">
               In a crowded market, your website is your 24/7 digital showroom. We make sure every pixel conveys credibility, trust, and authority.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-2xl border border-slate-200 bg-slate-50/50 hover:border-purple-500 hover:bg-white transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center mb-6">
+            <div className="p-8 rounded-lg border border-neutral-200 bg-neutral-50/50 hover:border-neutral-950 hover:bg-white hover:shadow-lg transition-all duration-300">
+              <div className="w-12 h-12 rounded-lg bg-neutral-950 text-white flex items-center justify-center mb-6">
                 <Smartphone className="w-6 h-6" />
               </div>
-              <h4 className="text-xl font-bold text-slate-900 mb-3">Hyper-Responsive Mobile UI</h4>
-              <p className="text-slate-600 text-sm leading-relaxed mb-4">
+              <h3 className="text-xl font-bold text-neutral-950 mb-3">Hyper-Responsive Mobile UI</h3>
+              <p className="text-neutral-600 text-sm leading-relaxed mb-4">
                 Over 82% of web traffic in Gorakhpur comes from smartphones. We engineer thumb-friendly navigation, rapid-tap checkout funnels, and zero-pinch zoom layouts.
               </p>
-              <ul className="text-xs text-slate-600 space-y-2">
+              <ul className="text-xs text-neutral-600 space-y-2">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Touch-optimized buttons and drawers
+                  <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Touch-optimized buttons and drawers
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Fluid typography that scales across screens
+                  <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Fluid typography that scales across screens
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Instant bottom action bars for mobile
+                  <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Instant bottom action bars for mobile
                 </li>
               </ul>
             </div>
 
-            <div className="p-8 rounded-2xl border border-slate-200 bg-slate-50/50 hover:border-purple-500 hover:bg-white transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center mb-6">
+            <div className="p-8 rounded-lg border border-neutral-200 bg-neutral-50/50 hover:border-neutral-950 hover:bg-white hover:shadow-lg transition-all duration-300">
+              <div className="w-12 h-12 rounded-lg bg-neutral-950 text-white flex items-center justify-center mb-6">
                 <MousePointerClick className="w-6 h-6" />
               </div>
-              <h4 className="text-xl font-bold text-slate-900 mb-3">Psychological UX & Visual Hierarchy</h4>
-              <p className="text-slate-600 text-sm leading-relaxed mb-4">
+              <h3 className="text-xl font-bold text-neutral-950 mb-3">Psychological UX & Visual Hierarchy</h3>
+              <p className="text-neutral-600 text-sm leading-relaxed mb-4">
                 We organize information so visitors immediately understand what you do, why you are the best choice in Gorakhpur, and exactly where to click to hire or buy.
               </p>
-              <ul className="text-xs text-slate-600 space-y-2">
+              <ul className="text-xs text-neutral-600 space-y-2">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> F-pattern and Z-pattern scanning layouts
+                  <CheckCircle2 className="w-4 h-4 text-neutral-950" /> F-pattern and Z-pattern scanning layouts
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> High-contrast Call to Action buttons
+                  <CheckCircle2 className="w-4 h-4 text-neutral-950" /> High-contrast Call to Action buttons
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Social proof & trust badge placement
+                  <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Social proof & trust badge placement
                 </li>
               </ul>
             </div>
 
-            <div className="p-8 rounded-2xl border border-slate-200 bg-slate-50/50 hover:border-purple-500 hover:bg-white transition-all duration-300">
-              <div className="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center mb-6">
+            <div className="p-8 rounded-lg border border-neutral-200 bg-neutral-50/50 hover:border-neutral-950 hover:bg-white hover:shadow-lg transition-all duration-300">
+              <div className="w-12 h-12 rounded-lg bg-neutral-950 text-white flex items-center justify-center mb-6">
                 <Palette className="w-6 h-6" />
               </div>
-              <h4 className="text-xl font-bold text-slate-900 mb-3">Custom Brand Identity Systems</h4>
-              <p className="text-slate-600 text-sm leading-relaxed mb-4">
+              <h3 className="text-xl font-bold text-neutral-950 mb-3">Custom Brand Identity Systems</h3>
+              <p className="text-neutral-600 text-sm leading-relaxed mb-4">
                 We craft distinct color palettes, typography pairings, custom iconography, and brand identity manuals that separate you from local competitors.
               </p>
-              <ul className="text-xs text-slate-600 space-y-2">
+              <ul className="text-xs text-neutral-600 space-y-2">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Modern minimalist design aesthetics
+                  <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Modern minimalist design aesthetics
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Custom SVG vector illustrations
+                  <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Custom SVG vector illustrations
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Micro-animations for luxury feel
+                  <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Micro-animations for luxury feel
                 </li>
               </ul>
             </div>
@@ -237,127 +237,127 @@ export default function WebsiteDesignerGorakhpur() {
       </section>
 
       {/* DESIGN PACKAGES */}
-      <section className="py-20 bg-slate-50 border-b border-slate-100">
+      <section className="py-20 bg-neutral-50/50 border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-purple-600">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-neutral-700 bg-neutral-100 px-3 py-1 rounded-full border border-neutral-300">
               Transparent Pricing
-            </h2>
-            <h3 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-neutral-950 tracking-tight">
               Website Design Packages in Gorakhpur
-            </h3>
-            <p className="text-slate-600 text-base md:text-lg">
+            </h2>
+            <p className="text-neutral-600 text-base md:text-lg">
               No hidden costs, no surprises. Direct design excellence engineered for local market leaders.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div className="p-8 bg-white rounded-lg border border-neutral-200 shadow-sm flex flex-col justify-between hover:border-neutral-950 transition-all">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                   Starter Identity
                 </span>
-                <h4 className="text-2xl font-bold text-slate-900 mt-2">Single Page Showcase</h4>
+                <h3 className="text-2xl font-bold text-neutral-950 mt-2">Starter Business Website</h3>
                 <div className="mt-4 mb-6">
-                  <span className="text-3xl font-black text-slate-900">₹9,999</span>
-                  <span className="text-xs text-slate-500 block mt-1">One-time investment</span>
+                  <span className="text-3xl font-black text-neutral-950">₹14,999</span>
+                  <span className="text-xs text-neutral-500 block mt-1">One-time investment</span>
                 </div>
-                <ul className="space-y-3 text-xs text-slate-600 mb-8">
+                <ul className="space-y-3 text-xs text-neutral-600 mb-8">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> 1-Page High Converting Landing Page
+                    <CheckCircle2 className="w-4 h-4 text-neutral-950" /> High-Converting Landing / Business Site
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Mobile & Tablet Responsive
+                    <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Mobile & Tablet Responsive
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> WhatsApp Direct Chat Widget
+                    <CheckCircle2 className="w-4 h-4 text-neutral-950" /> WhatsApp Direct Chat Widget
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Google Map Location Integration
+                    <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Google Map Location Integration
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Free Domain & Cloud Hosting (1st Year)
+                    <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Free Domain & Cloud Hosting (1st Year)
                   </li>
                 </ul>
               </div>
               <Link
-                href="/contact"
-                className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white text-center text-xs font-bold rounded-xl transition"
+                href="/contact?type=project&plan=Starter+Business+Website&price=%E2%82%B914%2C999"
+                className="w-full py-3 bg-neutral-950 hover:bg-neutral-800 text-white text-center text-xs font-bold rounded-lg transition"
               >
                 Choose Starter
               </Link>
             </div>
 
-            <div className="p-8 bg-purple-50/50 rounded-2xl border-2 border-purple-600 shadow-lg relative flex flex-col justify-between">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-purple-600 text-white text-[11px] font-bold rounded-full uppercase tracking-wider">
+            <div className="p-8 bg-neutral-950 text-white rounded-lg border-2 border-neutral-800 shadow-xl relative flex flex-col justify-between">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-white text-neutral-950 text-[11px] font-black rounded-full uppercase tracking-wider shadow">
                 Most Popular in Gorakhpur
               </div>
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-purple-700">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
                   Business Flagship
                 </span>
-                <h4 className="text-2xl font-bold text-slate-900 mt-2">Complete Brand Experience</h4>
+                <h3 className="text-2xl font-bold text-white mt-2">Complete Brand Experience</h3>
                 <div className="mt-4 mb-6">
-                  <span className="text-3xl font-black text-purple-700">₹19,999</span>
-                  <span className="text-xs text-slate-500 block mt-1">Full 5-8 Page Architecture</span>
+                  <span className="text-3xl font-black text-white">₹24,999</span>
+                  <span className="text-xs text-neutral-400 block mt-1">Full 5-8 Page Architecture</span>
                 </div>
-                <ul className="space-y-3 text-xs text-slate-700 mb-8">
+                <ul className="space-y-3 text-xs text-neutral-300 mb-8">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-purple-600" /> Up to 8 Custom Designed Pages
+                    <CheckCircle2 className="w-4 h-4 text-white" /> Up to 8 Custom Designed Pages
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-purple-600" /> Figma Interactive Prototype Review
+                    <CheckCircle2 className="w-4 h-4 text-white" /> Figma Interactive Prototype Review
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-purple-600" /> Full On-Page Local SEO Setup
+                    <CheckCircle2 className="w-4 h-4 text-white" /> Full On-Page Local SEO Setup
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-purple-600" /> Lead Capture Forms + CRM Webhook
+                    <CheckCircle2 className="w-4 h-4 text-white" /> Lead Capture Forms + CRM Webhook
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-purple-600" /> 1-Year Free Domain, Hosting & Support
+                    <CheckCircle2 className="w-4 h-4 text-white" /> 1-Year Free Domain, Hosting & Support
                   </li>
                 </ul>
               </div>
               <Link
-                href="/contact"
-                className="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white text-center text-xs font-bold rounded-xl shadow-md transition"
+                href="/contact?type=project&plan=Complete+Brand+Experience+Flagship&price=%E2%82%B924%2C999"
+                className="w-full py-3 bg-white text-neutral-950 hover:bg-neutral-200 text-center text-xs font-black rounded-lg shadow-md transition"
               >
                 Choose Flagship
               </Link>
             </div>
 
-            <div className="p-8 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div className="p-8 bg-white rounded-lg border border-neutral-200 shadow-sm flex flex-col justify-between hover:border-neutral-950 transition-all">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                   Enterprise / E-Commerce
                 </span>
-                <h4 className="text-2xl font-bold text-slate-900 mt-2">Custom Storefront UI</h4>
+                <h3 className="text-2xl font-bold text-neutral-950 mt-2">Custom Storefront UI</h3>
                 <div className="mt-4 mb-6">
-                  <span className="text-3xl font-black text-slate-900">₹39,999</span>
-                  <span className="text-xs text-slate-500 block mt-1">Multi-Category Store Design</span>
+                  <span className="text-3xl font-black text-neutral-950">₹39,999</span>
+                  <span className="text-xs text-neutral-500 block mt-1">Multi-Category Store Design</span>
                 </div>
-                <ul className="space-y-3 text-xs text-slate-600 mb-8">
+                <ul className="space-y-3 text-xs text-neutral-600 mb-8">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Full E-Commerce UX & Checkout UI
+                    <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Full E-Commerce UX & Checkout UI
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Product Filter & Search Design
+                    <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Product Filter & Search Design
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Customer Account & Order Tracking UI
+                    <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Customer Account & Order Tracking UI
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Payment Gateway Integration Design
+                    <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Payment Gateway Integration Design
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Dedicated Account Manager & Training
+                    <CheckCircle2 className="w-4 h-4 text-neutral-950" /> Dedicated Account Manager & Training
                   </li>
                 </ul>
               </div>
               <Link
-                href="/contact"
-                className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white text-center text-xs font-bold rounded-xl transition"
+                href="/contact?type=project&plan=Custom+Storefront+UI+Ecommerce&price=%E2%82%B939%2C999"
+                className="w-full py-3 bg-neutral-950 hover:bg-neutral-800 text-white text-center text-xs font-bold rounded-lg transition"
               >
                 Choose E-Commerce
               </Link>
@@ -367,43 +367,43 @@ export default function WebsiteDesignerGorakhpur() {
       </section>
 
       {/* DESIGN PROCESS */}
-      <section className="py-20 bg-white border-b border-slate-100">
+      <section className="py-20 bg-white border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-purple-600">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-neutral-700 bg-neutral-100 px-3 py-1 rounded-full border border-neutral-300">
               Streamlined Execution
-            </h2>
-            <h3 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-neutral-950 tracking-tight">
               Our 4-Step Design Process
-            </h3>
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="p-6 border border-slate-200 rounded-2xl bg-slate-50">
-              <div className="text-3xl font-black text-purple-600 mb-2">01</div>
-              <h4 className="text-base font-bold text-slate-900 mb-1">Discovery & Wireframes</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+            <div className="p-6 border border-neutral-200 rounded-lg bg-neutral-50/50 hover:border-neutral-950 transition-all">
+              <div className="text-3xl font-black text-neutral-950 mb-2">01</div>
+              <h3 className="text-base font-bold text-neutral-950 mb-1">Discovery & Wireframes</h3>
+              <p className="text-xs text-neutral-600 leading-relaxed">
                 We understand your target audience in Gorakhpur and sketch wireframe structures before writing any code.
               </p>
             </div>
-            <div className="p-6 border border-slate-200 rounded-2xl bg-slate-50">
-              <div className="text-3xl font-black text-purple-600 mb-2">02</div>
-              <h4 className="text-base font-bold text-slate-900 mb-1">Visual Mockup in Figma</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+            <div className="p-6 border border-neutral-200 rounded-lg bg-neutral-50/50 hover:border-neutral-950 transition-all">
+              <div className="text-3xl font-black text-neutral-950 mb-2">02</div>
+              <h3 className="text-base font-bold text-neutral-950 mb-1">Visual Mockup in Figma</h3>
+              <p className="text-xs text-neutral-600 leading-relaxed">
                 You get to review the exact colors, typography, and layout of your website before it goes live.
               </p>
             </div>
-            <div className="p-6 border border-slate-200 rounded-2xl bg-slate-50">
-              <div className="text-3xl font-black text-purple-600 mb-2">03</div>
-              <h4 className="text-base font-bold text-slate-900 mb-1">Clean Next.js Code</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+            <div className="p-6 border border-neutral-200 rounded-lg bg-neutral-50/50 hover:border-neutral-950 transition-all">
+              <div className="text-3xl font-black text-neutral-950 mb-2">03</div>
+              <h3 className="text-base font-bold text-neutral-950 mb-1">Clean Next.js Code</h3>
+              <p className="text-xs text-neutral-600 leading-relaxed">
                 We turn your approved visual mockup into lightning-fast, production-grade Next.js 15 & React code.
               </p>
             </div>
-            <div className="p-6 border border-slate-200 rounded-2xl bg-slate-50">
-              <div className="text-3xl font-black text-purple-600 mb-2">04</div>
-              <h4 className="text-base font-bold text-slate-900 mb-1">Launch & Google Ranking</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+            <div className="p-6 border border-neutral-200 rounded-lg bg-neutral-50/50 hover:border-neutral-950 transition-all">
+              <div className="text-3xl font-black text-neutral-950 mb-2">04</div>
+              <h3 className="text-base font-bold text-neutral-950 mb-1">Launch & Google Ranking</h3>
+              <p className="text-xs text-neutral-600 leading-relaxed">
                 We deploy your site to global edge CDNs and index it immediately on Google Search Console.
               </p>
             </div>
@@ -412,41 +412,41 @@ export default function WebsiteDesignerGorakhpur() {
       </section>
 
       {/* FREQUENTLY ASKED QUESTIONS */}
-      <section className="py-20 bg-slate-50 border-b border-slate-100">
+      <section className="py-20 bg-neutral-50/50 border-b border-neutral-200">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16 space-y-3">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-purple-600">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-neutral-700 bg-neutral-100 px-3 py-1 rounded-full border border-neutral-300">
               Got Questions?
-            </h2>
-            <h3 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-neutral-950 tracking-tight">
               Website Designing FAQs Gorakhpur
-            </h3>
+            </h2>
           </div>
 
           <div className="space-y-4">
-            <div className="p-6 rounded-2xl bg-white border border-slate-200">
-              <h4 className="text-lg font-bold text-slate-900 mb-2">
+            <div className="p-6 rounded-lg bg-white border border-neutral-200">
+              <h3 className="text-lg font-bold text-neutral-950 mb-2">
                 Kya aap mere purane logo aur brand colors ko use kar sakte hain?
-              </h4>
-              <p className="text-slate-600 text-sm leading-relaxed">
+              </h3>
+              <p className="text-neutral-600 text-sm leading-relaxed">
                 Haan! Hum aapke existing brand colors aur logo ko modernize karke website me use karte hain. Agar aapko new logo ya branding chahiye, to wo bhi hamare packages me shamil ho sakta hai.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-slate-200">
-              <h4 className="text-lg font-bold text-slate-900 mb-2">
+            <div className="p-6 rounded-lg bg-white border border-neutral-200">
+              <h3 className="text-lg font-bold text-neutral-950 mb-2">
                 Website design me kitna samay lagta hai?
-              </h4>
-              <p className="text-slate-600 text-sm leading-relaxed">
+              </h3>
+              <p className="text-neutral-600 text-sm leading-relaxed">
                 Standard business websites 5-7 working days me complete design aur develop ho jati hain. Complex e-commerce stores ke liye 10-15 din ka time lagta hai.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-slate-200">
-              <h4 className="text-lg font-bold text-slate-900 mb-2">
+            <div className="p-6 rounded-lg bg-white border border-neutral-200">
+              <h3 className="text-lg font-bold text-neutral-950 mb-2">
                 Kya design mobile screen par responsive hoga?
-              </h4>
-              <p className="text-slate-600 text-sm leading-relaxed">
+              </h3>
+              <p className="text-neutral-600 text-sm leading-relaxed">
                 100%! Hum 'Mobile-First' philosophy follow karte hain. Aapki website iPhone, Android smartphones, tablets aur desktops har size par perfectly display hogi.
               </p>
             </div>
@@ -455,26 +455,26 @@ export default function WebsiteDesignerGorakhpur() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-20 bg-purple-700 text-white">
+      <section className="py-20 bg-[#09090B] text-white border-t border-neutral-800">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center space-y-6">
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">
             Elevate Your Brand Identity in Gorakhpur
           </h2>
-          <p className="text-purple-100 text-base md:text-lg max-w-2xl mx-auto">
+          <p className="text-neutral-400 text-base md:text-lg max-w-2xl mx-auto">
             Work with Gorakhpur's premier digital design team. Get a free visual design consultation today.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/contact"
-              className="w-full sm:w-auto px-8 py-4 bg-white text-purple-700 hover:bg-slate-100 font-bold rounded-xl shadow-lg transition"
+              href="/contact?type=consultation"
+              className="w-full sm:w-auto px-8 py-4 bg-white text-neutral-950 hover:bg-neutral-100 font-bold rounded-lg shadow-lg transition"
             >
               Get Free Design Consultation
             </Link>
             <a
               href="tel:+918601825502"
-              className="w-full sm:w-auto px-8 py-4 bg-purple-900 hover:bg-purple-950 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-4 bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-white font-bold rounded-lg shadow-lg transition flex items-center justify-center gap-2"
             >
-              <Phone className="w-4 h-4" />
+              <Phone className="w-4 h-4 text-white" />
               <span>Call Us Directly</span>
             </a>
           </div>
