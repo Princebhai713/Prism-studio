@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { GoogleAdsConversion } from "@/components/analytics/GoogleAdsConversion";
 
 export const metadata: Metadata = {
   title: "Thank You",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function ContactThanksPage() {
   return (
     <div className="w-full bg-neutral-50 min-h-[70vh] flex items-center justify-center py-24 md:py-32">
+      <GoogleAdsConversion />
       <div className="max-w-2xl mx-auto px-6 lg:px-8 w-full">
         <div className="bg-white rounded-lg border border-neutral-200 p-8 sm:p-12 text-center shadow-xl space-y-6">
           {/* Animated / Crisp Checkmark */}
