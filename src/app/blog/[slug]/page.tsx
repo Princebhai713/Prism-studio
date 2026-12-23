@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: 'Prism Web Studio',
       type: 'article',
       publishedTime: post.published_at,
-      authors: [post.author_name || 'Satyarth Maurya'],
+      authors: [post.author_name || 'Prince Yadav'],
       images: [
         {
           url: ogImage,
@@ -84,7 +84,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     dateModified: post.published_at || new Date().toISOString(),
     author: {
       '@type': 'Person',
-      name: post.author_name || 'Satyarth Maurya',
+      name: post.author_name || 'Prince Yadav',
       jobTitle: 'Founder & Lead Systems Architect',
       url: 'https://prismwebstudio.mintx.online/about',
     },

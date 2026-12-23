@@ -23,6 +23,72 @@ export async function uploadFile(fileUri: string) {
 // BLOGS
 const DEFAULT_BLOGS = [
   {
+    id: 108,
+    slug: 'cm-kamal-yojana-form-submit-bug-proof',
+    title: 'CM Kamal Yojana (cmkamal.up.gov.in) Form Submit Kyun Nahi Ho Raha? [Live DevTools Proof]',
+    excerpt: 'cmkamal.up.gov.in par form bharne ke baad bhi submit nahi ho raha? Server load nahi, button ke JavaScript onclick code mein bug hai. DevTools commands se khud verify karein.',
+    category: 'Tech & Debugging',
+    image_url: '/images/cmkamal-bug-cover.jpg',
+    published_at: '2026-12-23T18:20:00.000Z',
+    author_name: 'Prince Yadav',
+    meta_title: 'CM Kamal Yojana Form Submit Bug Proof | Prism Web Studio',
+    meta_description: 'cmkamal.up.gov.in/Apply/Aavedan.aspx par form submit na hone ka asli kaaran aur live DevTools console commands jisse aap bug khud verify kar sakte hain.',
+    keywords: ['CM Kamal Yojana Form Submit Problem', 'cmkamal.up.gov.in Bug', 'WebForm_DoPostBackWithOptions Bug', 'Prism Web Studio'],
+    content: `# CM Kamal Yojana (cmkamal.up.gov.in) Form Submit Kyun Nahi Ho Raha? [Live DevTools Proof]
+
+Agar aap **cmkamal.up.gov.in/Apply/Aavedan.aspx** par form bhar rahe hain aur **"आवेदन जमा करें"** ya **"Save Draft"** par click karne ke baad bhi form submit nahi ho raha hai, toh iska kaaran server load ya aapka internet nahi hai — balki website ke button ke **JavaScript code mein ek technical bug** hai.
+
+Niche diye gaye steps aur DevTools commands ki madad se aap khud live verify kar sakte hain ki problem kahan hai.
+
+---
+
+## 1. Problem Kya Hai?
+
+* **cmkamal.up.gov.in/Apply/Aavedan.aspx** par saari details bharne ke baad jab **"आवेदन जमा करें"** ya **"Save Draft"** par click kiya jata hai, toh popup aata hai: *"Are you sure you want to save this record?"*
+* **OK** dabane ke baad bhi form submit nahi hota.
+* Browser ke **Network Tab** ko check karne par pata chalta hai ki server par koi \`POST\` request ja hi nahi rahi hai.
+
+---
+
+## 2. Step 1: Validation Check (Console Command)
+
+Sabse pehle ye check karne ke liye ki form mein koi required field khali toh nahi reh gayi hai, browser mein DevTools (\`F12\`) kholen aur **Console** tab mein ye command run karein:
+
+\`\`\`javascript
+Page_Validators.filter(v => !v.isvalid).map(v => v.id + " -> " + v.errormessage)
+\`\`\`
+
+> **Output:** \`[]\` (Empty array) — iska matlab hai ki saare fields aur validations bilkul sahi hain.
+
+---
+
+## 3. Step 2: Asli Bug Check (Submit Button ka \`onclick\`)
+
+Ab Submit button (\`MainContent_btnSubmit\`) ka JavaScript code dekhne ke liye Console mein ye command run karein (ya button par **Right-Click → Inspect** karein):
+
+\`\`\`javascript
+document.getElementById('MainContent_btnSubmit').getAttribute('onclick')
+\`\`\`
+
+**Output:**
+
+\`\`\`javascript
+return confirm('Are you sure you want to save this record?');WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions("ctl00$MainContent$btnSubmit", "", true, "vgSubmit", "", false, false))
+\`\`\`
+
+---
+
+## 4. Asli Locha Kya Hai?
+
+1. \`confirm(...)\` ke aage **\`return\`** likha hua hai. Coding mein \`return\` ka matlab hota hai *"yahin kaam khatam, ab aage kuch mat chalao"*.
+2. Jaise hi user **OK** dabata hai, code wahin \`return true\` karke ruk jata hai.
+3. Uske baad likha \`WebForm_DoPostBackWithOptions(...)\` (jo form ka data server par bhejta hai) **kabhi chalta hi nahi hai**.
+
+---
+
+*Note: Ye article sirf technical awareness aur bug verification ke liye publish kiya gaya hai.*`,
+  },
+  {
     id: 99,
     slug: 'gorakhpur-website-cost-guide',
     title: 'Gorakhpur me Business Website Banwane me Kitna Kharcha Aata Hai? [Complete 2026 Price Breakdown]',
@@ -30,7 +96,7 @@ const DEFAULT_BLOGS = [
     category: 'Gorakhpur Business',
     image_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800&auto=format&fit=crop',
     published_at: '2026-10-15T10:00:00.000Z',
-    author_name: 'Satyarth Maurya',
+    author_name: 'Prince Yadav',
     meta_title: 'Gorakhpur Website Cost Guide (2026) | Complete Price Breakdown',
     meta_description: 'Looking to build a website in Gorakhpur? Learn realistic 2026 costs for starter sites (₹9,999), business flagships, and eCommerce stores with zero hidden fees.',
     keywords: ['Website Development Cost Gorakhpur', 'Website Banwane Ka Kharcha Gorakhpur', 'Web Design Price Gorakhpur', 'Affordable Website Gorakhpur'],
@@ -82,7 +148,7 @@ Website koi kharcha nahi hai, yeh aapke showroom ka sabse sasta aur sabse tez sa
     category: 'Local E-Commerce',
     image_url: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop',
     published_at: '2026-10-12T10:00:00.000Z',
-    author_name: 'Satyarth Maurya',
+    author_name: 'Prince Yadav',
     meta_title: '7 Reasons Gorakhpur Retailers Need an Online Store (2026 Guide)',
     meta_description: 'Why Gorakhpur retailers in Golghar & Buxipur are beating Amazon and Flipkart using custom Next.js eCommerce stores with 0% commission & UPI.',
     keywords: ['eCommerce Website Gorakhpur', 'Online Store Gorakhpur', 'Retail Digital Transformation UP', 'Sell Online Gorakhpur'],
@@ -128,7 +194,7 @@ Apne business ko future-proof banayein. [Prism Web Studio](/web-development-comp
     category: 'Gorakhpur Business',
     image_url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop',
     published_at: '2026-10-25T10:00:00.000Z',
-    author_name: 'Satyarth Maurya',
+    author_name: 'Prince Yadav',
     meta_title: 'School, College & Clinic Website Design Gorakhpur | 2026 Blueprint',
     meta_description: 'Looking for a website designer for your school, coaching institute, or clinic in Gorakhpur? Discover how online admissions, fee portals & appointment booking double growth.',
     keywords: ['School Website Designer Gorakhpur', 'Clinic Website Development Gorakhpur', 'Coaching Website Design Gorakhpur', 'Hospital Web Development Gorakhpur'],
@@ -186,7 +252,7 @@ Partner with Gorakhpur's premier digital studio. [Contact Prism Web Studio today
     category: 'Web Development',
     image_url: 'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=800&auto=format&fit=crop',
     published_at: '2026-09-28T10:00:00.000Z',
-    author_name: 'Satyarth Maurya',
+    author_name: 'Prince Yadav',
     meta_title: 'Why Custom Next.js Websites Convert 3x Better Than Templates',
     meta_description: 'Learn why fast, custom Next.js websites outperform pre-made templates in user experience, Google speed scores, and client conversions.',
     keywords: ['Next.js Development', 'Custom Web Design', 'Web Performance', 'Conversion Rate Optimization'],
@@ -305,7 +371,7 @@ At **Prism Web Studio**, we help local clinics, schools, retailers, and service 
     category: 'App Engineering',
     image_url: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop',
     published_at: '2026-09-20T10:00:00.000Z',
-    author_name: 'Satyarth Maurya',
+    author_name: 'Prince Yadav',
     meta_title: 'React Native vs Native Apps: Cross-Platform Mobile App Guide',
     meta_description: 'Compare React Native vs Native Swift/Kotlin development. Understand how cross-platform apps deliver 60 FPS performance at half the cost.',
     keywords: ['React Native Development', 'Cross-Platform Mobile Apps', 'Mobile App Architecture', 'iOS and Android Development'],
@@ -400,7 +466,7 @@ Ready to automate repetitive tasks and scale your customer engagement effortless
     category: 'Business Growth',
     image_url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop',
     published_at: '2026-09-10T10:00:00.000Z',
-    author_name: 'Satyarth Maurya',
+    author_name: 'Prince Yadav',
     meta_title: '5 Essential Elements of High-Converting Landing Pages',
     meta_description: 'Master Conversion Rate Optimization (CRO). Discover the 5 vital components of high-converting landing pages that double your leads.',
     keywords: ['Landing Page Optimization', 'CRO Conversion Rate', 'Lead Generation Funnel', 'High Converting Web Design'],
@@ -514,7 +580,7 @@ Don't let slow load times drain your ad spend and rankings. [Request a Free Perf
     category: 'Engineering',
     image_url: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop',
     published_at: '2026-09-01T10:00:00.000Z',
-    author_name: 'Satyarth Maurya',
+    author_name: 'Prince Yadav',
     meta_title: 'SaaS Architecture: Best Practices for Scalable Apps in 2026',
     meta_description: 'Discover modern SaaS engineering principles: Next.js App Router, serverless edge API routes, database pooling, and tenant isolation.',
     keywords: ['SaaS Architecture', 'Next.js 15', 'Full-Stack Web Engineering', 'Cloud Scalability'],

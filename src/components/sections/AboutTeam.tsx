@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 const TEAM = [
   {
-    name: 'Satyarth Maurya',
+    name: 'Prince Yadav',
     role: 'Founder & Lead Engineer',
     bio: 'Full-stack developer and AI automation expert with a passion for building scalable, high-performance web applications.',
     image: 'https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=400&auto=format&fit=crop', // Placeholder professional photo

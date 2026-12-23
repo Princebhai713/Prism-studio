@@ -21,7 +21,7 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 export const metadata: Metadata = {
   title: "About Us - Premier Web Engineering Agency in Gorakhpur",
   description:
-    "Learn about Prism Web Studio, founded by Satyarth Maurya. Based in Gorakhpur (Civil Lines) & Kushinagar, we build sub-second Next.js websites, custom eCommerce portals, and software for local businesses.",
+    "Learn about Prism Web Studio, founded by Prince Yadav. Based in Gorakhpur (Civil Lines) & Kushinagar, we build sub-second Next.js websites, custom eCommerce portals, and software for local businesses.",
   alternates: {
     canonical: "https://prismwebstudio.mintx.online/about",
   },
@@ -39,7 +39,7 @@ export default function AboutPage() {
       name: "Prism Web Studio",
       founder: {
         "@type": "Person",
-        name: "Satyarth Maurya",
+        name: "Prince Yadav",
         jobTitle: "Founder & Lead Systems Architect",
         url: "https://prismwebstudio.mintx.online/about",
       },
@@ -138,7 +138,7 @@ export default function AboutPage() {
                 <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-widest">
                   Lead Systems Architect
                 </span>
-                <h3 className="text-2xl font-black text-white">Satyarth Maurya</h3>
+                <h3 className="text-2xl font-black text-white">Prince Yadav</h3>
                 <p className="text-xs text-neutral-400">Founder &amp; Technical Director</p>
               </div>
 
@@ -336,7 +336,7 @@ export default function AboutPage() {
               Get Free Project Estimate
             </Link>
             <a
-              href="https://wa.me/918601825502?text=Hello%20Satyarth,%20I%20want%20to%20discuss%20a%20project%20with%20Prism%20Web%20Studio"
+              href="https://wa.me/918601825502?text=Hello%20Prince,%20I%20want%20to%20discuss%20a%20project%20with%20Prism%20Web%20Studio"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-4 bg-white border border-neutral-300 hover:border-neutral-950 text-neutral-900 font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-2"

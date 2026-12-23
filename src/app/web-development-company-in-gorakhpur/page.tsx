@@ -77,7 +77,7 @@ export default function WebDevelopmentCompanyGorakhpur() {
       "Kushinagar",
       "Basti",
     ],
-    priceRange: "₹₹",
+    priceRange: "₹14,999 - ₹69,999",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

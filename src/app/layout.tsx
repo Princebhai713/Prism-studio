@@ -43,10 +43,10 @@ export const metadata: Metadata = {
     'Custom Next.js Web Development',
     'AI Automation Agency Gorakhpur',
     'Software Development Company Gorakhpur Uttar Pradesh',
-    'Satyarth Maurya',
+    'Prince Yadav',
     'Web Development Kushinagar UP',
   ],
-  authors: [{ name: 'Satyarth Maurya', url: 'https://prismwebstudio.mintx.online/about' }],
+  authors: [{ name: 'Prince Yadav', url: 'https://prismwebstudio.mintx.online/about' }],
   creator: 'Prism Web Studio',
   publisher: 'Prism Web Studio',
   formatDetection: {
@@ -110,7 +110,7 @@ const jsonLdLocalBusiness = {
     'Prism Web Studio is Gorakhpur’s premier digital engineering agency. We engineer ultra-fast Next.js web applications, custom software, and autonomous AI automation systems.',
   founder: {
     '@type': 'Person',
-    name: 'Satyarth Maurya',
+    name: 'Prince Yadav',
     jobTitle: 'Founder & Lead Systems Architect',
   },
   address: {
@@ -128,7 +128,7 @@ const jsonLdLocalBusiness = {
   },
   telephone: '+91 86018 25502',
   email: 'business@mintx.online',
-  priceRange: '₹₹ - ₹₹₹',
+  priceRange: '₹14,999 - ₹69,999',
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '4.9',

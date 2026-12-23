@@ -124,8 +124,26 @@ export function BlogPostClient({ post, relatedPosts }: { post: any; relatedPosts
   };
 
   const sanitizedContent = (post.content || '').replace(/^\s*#\s+[^\r\n]+[\r\n]+/, '');
-  const htmlContent =
+  const rawHtml =
     typeof marked.parse === 'function' ? (marked.parse(sanitizedContent) as string) : sanitizedContent;
+
+  const htmlContent = rawHtml.replace(
+    /<pre><code([^>]*)>([\s\S]*?)<\/code><\/pre>/g,
+    (_, attrs, code) => {
+      const highlighted = code.replace(
+        /(&quot;.*?&quot;|&#39;.*?&#39;|'[^']*'|"[^"]*")|\b(return|new|const|let|var|if|else|function)\b|\b(true|false|null|undefined)\b|(\.[a-zA-Z_$][\w$]*)|\b([a-zA-Z_$][\w$]*)(?=\s*\()/g,
+        (match: string, str: string, kw: string, bool: string, prop: string, fn: string) => {
+          if (str) return `<span class="vscode-str">${str}</span>`;
+          if (kw) return `<span class="vscode-kw">${kw}</span>`;
+          if (bool) return `<span class="vscode-bool">${bool}</span>`;
+          if (prop) return `.<span class="vscode-prop">${prop.slice(1)}</span>`;
+          if (fn) return `<span class="vscode-fn">${fn}</span>`;
+          return match;
+        }
+      );
+      return `<pre><code${attrs}>${highlighted}</code></pre>`;
+    }
+  );
 
   const formattedDate = formatSafeDate(post.published_at || post.created_at);
 
@@ -193,10 +211,10 @@ export function BlogPostClient({ post, relatedPosts }: { post: any; relatedPosts
         <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-semibold text-neutral-700">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-full bg-neutral-950 text-white flex items-center justify-center text-xs font-black shrink-0">
-              {post.author_name ? post.author_name.charAt(0).toUpperCase() : 'S'}
+              {post.author_name ? post.author_name.charAt(0).toUpperCase() : 'P'}
             </div>
             <span className="font-bold text-neutral-950 text-xs sm:text-sm">
-              {post.author_name || 'Satyarth Maurya'}
+              {post.author_name || 'Prince Yadav'}
             </span>
           </div>
 
