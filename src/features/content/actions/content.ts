@@ -28,7 +28,7 @@ const DEFAULT_BLOGS = [
     title: 'CM Kamal Yojana (cmkamal.up.gov.in) Form Submit Kyun Nahi Ho Raha? [Live DevTools Proof]',
     excerpt: 'cmkamal.up.gov.in par form bharne ke baad bhi submit nahi ho raha? Server load nahi, button ke JavaScript onclick code mein bug hai. DevTools commands se khud verify karein.',
     category: 'Tech & Debugging',
-    image_url: '/images/cmkamal-bug-cover.jpg',
+    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1798032194/prism-web-studio/blogs/cmkamal-bug-cover.jpg',
     published_at: '2026-12-23T18:20:00.000Z',
     author_name: 'Prince Yadav',
     meta_title: 'CM Kamal Yojana Form Submit Bug Proof | Prism Web Studio',
