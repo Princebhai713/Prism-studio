@@ -60,17 +60,48 @@
 .prose hr { @apply border-t border-neutral-200 my-8; }
 .prose a { @apply text-neutral-950 font-semibold underline underline-offset-4 hover:text-neutral-700; }
 .prose code { @apply bg-neutral-100 text-neutral-950 px-1.5 py-0.5 rounded text-sm font-mono; }
+.code-block-wrap {
+  position: relative;
+  margin: 1.5rem 0;
+}
+.prose .code-block-wrap pre {
+  margin: 0;
+}
 .prose pre {
+  position: relative;
   background: #1e1e1e;
   color: #d4d4d4;
   border: 1px solid #333333;
   border-radius: 0.5rem;
-  padding: 1rem 1.25rem;
+  padding: 2.25rem 1.15rem 1.15rem;
   margin: 1.5rem 0;
   overflow-x: auto;
   font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.875rem;
   line-height: 1.6;
+}
+.code-copy-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #2d2d2d;
+  color: #e4e4e7;
+  border: 1px solid #3f3f46;
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.code-copy-btn:hover {
+  background: #3f3f46;
+  color: #ffffff;
 }
 .prose pre code {
   background: transparent;

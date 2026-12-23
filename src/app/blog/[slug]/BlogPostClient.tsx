@@ -127,6 +127,9 @@ export function BlogPostClient({ post, relatedPosts }: { post: any; relatedPosts
   const rawHtml =
     typeof marked.parse === 'function' ? (marked.parse(sanitizedContent) as string) : sanitizedContent;
 
+  const copyIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+  const checkIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+
   const htmlContent = rawHtml.replace(
     /<pre><code([^>]*)>([\s\S]*?)<\/code><\/pre>/g,
     (_, attrs, code) => {
@@ -141,11 +144,24 @@ export function BlogPostClient({ post, relatedPosts }: { post: any; relatedPosts
           return match;
         }
       );
-      return `<pre><code${attrs}>${highlighted}</code></pre>`;
+      return `<div class="code-block-wrap"><pre><code${attrs}>${highlighted}</code></pre><button type="button" class="code-copy-btn">${copyIconSvg}<span>Copy</span></button></div>`;
     }
   );
 
   const formattedDate = formatSafeDate(post.published_at || post.created_at);
+
+  const handleProseClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const btn = (e.target as HTMLElement).closest('.code-copy-btn') as HTMLButtonElement | null;
+    if (!btn) return;
+    const wrap = btn.closest('.code-block-wrap');
+    const code = wrap?.querySelector('code')?.textContent || wrap?.querySelector('pre')?.textContent || '';
+    navigator.clipboard.writeText(code).then(() => {
+      btn.innerHTML = `${checkIconSvg}<span>Copied!</span>`;
+      setTimeout(() => {
+        btn.innerHTML = `${copyIconSvg}<span>Copy</span>`;
+      }, 1500);
+    });
+  };
 
   const handleShare = async () => {
     if (typeof navigator !== 'undefined' && navigator.share) {
@@ -298,6 +314,7 @@ export function BlogPostClient({ post, relatedPosts }: { post: any; relatedPosts
       <div className="pt-2">
         <section
           className="prose prose-neutral prose-lg max-w-none text-neutral-800 leading-relaxed"
+          onClick={handleProseClick}
           dangerouslySetInnerHTML={{ __html: htmlContent }}
         />
       </div>
