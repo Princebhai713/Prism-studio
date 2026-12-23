@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: 'Our Portfolio',
   description: 'View our recent projects, case studies, and see how we help businesses scale with custom digital solutions.',
   alternates: {
-    canonical: 'https://prismwebstudio.mintx.online/portfolio',
+    canonical: 'https://prismwebstudio.in/portfolio',
   },
 };
 

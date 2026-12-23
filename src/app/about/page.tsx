@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   description:
     "Learn about Prism Web Studio, founded by Prince Yadav. Based in Gorakhpur (Civil Lines) & Kushinagar, we build sub-second Next.js websites, custom eCommerce portals, and software for local businesses.",
   alternates: {
-    canonical: "https://prismwebstudio.mintx.online/about",
+    canonical: "https://prismwebstudio.in/about",
   },
 };
 
@@ -41,7 +41,7 @@ export default function AboutPage() {
         "@type": "Person",
         name: "Prince Yadav",
         jobTitle: "Founder & Lead Systems Architect",
-        url: "https://prismwebstudio.mintx.online/about",
+        url: "https://prismwebstudio.in/about",
       },
       address: {
         "@type": "PostalAddress",
@@ -53,7 +53,7 @@ export default function AboutPage() {
       },
       telephone: "+918601825502",
       email: "business@mintx.online",
-      url: "https://prismwebstudio.mintx.online",
+      url: "https://prismwebstudio.in",
     },
   };
 

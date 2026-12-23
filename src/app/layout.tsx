@@ -27,7 +27,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://prismwebstudio.mintx.online'),
+  metadataBase: new URL('https://prismwebstudio.in'),
   applicationName: 'Prism Web Studio',
   title: {
     default: 'Prism Web Studio | Custom Web Development & AI Engineering Agency Gorakhpur',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     'Prince Yadav',
     'Web Development Kushinagar UP',
   ],
-  authors: [{ name: 'Prince Yadav', url: 'https://prismwebstudio.mintx.online/about' }],
+  authors: [{ name: 'Prince Yadav', url: 'https://prismwebstudio.in/about' }],
   creator: 'Prism Web Studio',
   publisher: 'Prism Web Studio',
   formatDetection: {
@@ -57,14 +57,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://prismwebstudio.mintx.online',
+    url: 'https://prismwebstudio.in',
     siteName: 'Prism Web Studio',
     title: 'Prism Web Studio | Custom Web Development & AI Engineering Agency Gorakhpur',
     description:
       'Prism Web Studio is Gorakhpur’s premier digital engineering agency. We engineer ultra-fast Next.js websites, custom web apps, and autonomous AI automation systems.',
     images: [
       {
-        url: 'https://prismwebstudio.mintx.online/og-image.png',
+        url: 'https://prismwebstudio.in/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Prism Web Studio - Digital Engineering & AI Studio in Gorakhpur',
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     title: 'Prism Web Studio | Custom Web Development & AI Engineering Agency Gorakhpur',
     description:
       'Prism Web Studio is Gorakhpur’s premier digital engineering agency. We engineer ultra-fast Next.js websites, custom web apps, and autonomous AI automation systems.',
-    images: ['https://prismwebstudio.mintx.online/og-image.png'],
+    images: ['https://prismwebstudio.in/og-image.png'],
     creator: '@prismwebstudio',
   },
   robots: {
@@ -91,7 +91,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://prismwebstudio.mintx.online',
+    canonical: 'https://prismwebstudio.in',
   },
   verification: {
     google: '_rJd6IEVb97Qtr4J2oD69u_9ZbKSTd1D5T6YuzXSw2c',
@@ -103,9 +103,9 @@ const jsonLdLocalBusiness = {
   '@type': 'ProfessionalService',
   name: 'Prism Web Studio',
   alternateName: 'Prism Web Studio Gorakhpur',
-  url: 'https://prismwebstudio.mintx.online',
-  logo: 'https://prismwebstudio.mintx.online/favicon.ico',
-  image: 'https://prismwebstudio.mintx.online/og-image.png',
+  url: 'https://prismwebstudio.in',
+  logo: 'https://prismwebstudio.in/favicon.ico',
+  image: 'https://prismwebstudio.in/og-image.png',
   description:
     'Prism Web Studio is Gorakhpur’s premier digital engineering agency. We engineer ultra-fast Next.js web applications, custom software, and autonomous AI automation systems.',
   founder: {

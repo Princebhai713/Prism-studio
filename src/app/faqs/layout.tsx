@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     'Answers to common questions about Prism Web Studio project timelines, Next.js web development, pricing, SEO deliverables, and post-launch support.',
   alternates: {
-    canonical: 'https://prismwebstudio.mintx.online/faqs',
+    canonical: 'https://prismwebstudio.in/faqs',
   },
 };
 

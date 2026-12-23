@@ -136,13 +136,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = dynamicProject.description
       ? String(dynamicProject.description).slice(0, 160)
       : 'Explore this custom web architecture and engineering case study by Prism Web Studio.';
-    const canonicalUrl = `https://prismwebstudio.mintx.online/portfolio/${dynamicProject.slug || id}`;
+    const canonicalUrl = `https://prismwebstudio.in/portfolio/${dynamicProject.slug || id}`;
     const ogImage =
       typeof dynamicProject.image_url === 'string' &&
       dynamicProject.image_url.trim().length > 0 &&
       !dynamicProject.image_url.includes('"')
         ? dynamicProject.image_url.trim()
-        : 'https://prismwebstudio.mintx.online/og-image.png';
+        : 'https://prismwebstudio.in/og-image.png';
 
     return {
       title,
@@ -187,7 +187,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const canonicalUrl = `https://prismwebstudio.mintx.online/portfolio/${id}`;
+  const canonicalUrl = `https://prismwebstudio.in/portfolio/${id}`;
 
   return {
     title: project.title,
@@ -203,7 +203,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       images: [
         {
-          url: 'https://prismwebstudio.mintx.online/og-image.png',
+          url: 'https://prismwebstudio.in/og-image.png',
           width: 1200,
           height: 630,
           alt: project.title,
@@ -214,7 +214,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: project.title,
       description: project.lead,
-      images: ['https://prismwebstudio.mintx.online/og-image.png'],
+      images: ['https://prismwebstudio.in/og-image.png'],
     },
   };
 }

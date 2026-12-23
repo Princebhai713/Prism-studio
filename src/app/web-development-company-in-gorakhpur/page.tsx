@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "Website Banwane Ki Company Gorakhpur",
   ],
   alternates: {
-    canonical: "https://prismwebstudio.mintx.online/web-development-company-in-gorakhpur",
+    canonical: "https://prismwebstudio.in/web-development-company-in-gorakhpur",
   },
 };
 
@@ -48,7 +48,7 @@ export default function WebDevelopmentCompanyGorakhpur() {
     name: "Prism Web Studio - Web Development Company in Gorakhpur",
     description:
       "Premier custom website and web application development agency serving Gorakhpur, Golghar, Civil Lines, and Purvanchal.",
-    url: "https://prismwebstudio.mintx.online/web-development-company-in-gorakhpur",
+    url: "https://prismwebstudio.in/web-development-company-in-gorakhpur",
     telephone: "+918601825502",
     email: "business@mintx.online",
     address: {

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     'Comprehensive digital engineering services: Custom Next.js web development, autonomous AI agent integration, multi-tenant SaaS architecture, and conversion-optimized UI/UX.',
   alternates: {
-    canonical: 'https://prismwebstudio.mintx.online/services',
+    canonical: 'https://prismwebstudio.in/services',
   },
   keywords: [
     'Custom Next.js Web Development Services',

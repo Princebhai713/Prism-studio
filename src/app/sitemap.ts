@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getBlogs, getProjects } from '@/features/content/actions/content';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://prismwebstudio.mintx.online';
+  const baseUrl = 'https://prismwebstudio.in';
   
   // Fetch dynamic blog posts
   let blogRoutes: MetadataRoute.Sitemap = [];

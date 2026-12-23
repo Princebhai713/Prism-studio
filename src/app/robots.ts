@@ -18,6 +18,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       }
     ],
-    sitemap: 'https://prismwebstudio.mintx.online/sitemap.xml',
+    sitemap: 'https://prismwebstudio.in/sitemap.xml',
   };
 }

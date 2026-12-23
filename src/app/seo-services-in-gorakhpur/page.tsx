@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     "Google Map Ranking Gorakhpur",
   ],
   alternates: {
-    canonical: "https://prismwebstudio.mintx.online/seo-services-in-gorakhpur",
+    canonical: "https://prismwebstudio.in/seo-services-in-gorakhpur",
   },
 };
 
@@ -42,7 +42,7 @@ export default function SeoServicesGorakhpur() {
     name: "Prism Web Studio - SEO Services in Gorakhpur",
     description:
       "Premier Local SEO & Google Business Profile optimization agency helping Gorakhpur businesses rank #1 on Google Search & Google Maps.",
-    url: "https://prismwebstudio.mintx.online/seo-services-in-gorakhpur",
+    url: "https://prismwebstudio.in/seo-services-in-gorakhpur",
     telephone: "+918601825502",
     email: "business@mintx.online",
     address: {

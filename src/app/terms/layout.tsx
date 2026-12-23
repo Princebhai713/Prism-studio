@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     'Review the Prism Web Studio Terms & Conditions and Master Service Agreement covering project scope, payment milestones, and intellectual property.',
   alternates: {
-    canonical: 'https://prismwebstudio.mintx.online/terms',
+    canonical: 'https://prismwebstudio.in/terms',
   },
 };
 

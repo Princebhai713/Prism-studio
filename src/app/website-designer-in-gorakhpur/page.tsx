@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "Graphic & Web Design Gorakhpur",
   ],
   alternates: {
-    canonical: "https://prismwebstudio.mintx.online/website-designer-in-gorakhpur",
+    canonical: "https://prismwebstudio.in/website-designer-in-gorakhpur",
   },
 };
 
@@ -44,7 +44,7 @@ export default function WebsiteDesignerGorakhpur() {
     name: "Prism Web Studio - Website Designer in Gorakhpur",
     description:
       "Award-winning UI/UX website design agency in Gorakhpur crafting responsive, conversion-focused digital designs for local businesses.",
-    url: "https://prismwebstudio.mintx.online/website-designer-in-gorakhpur",
+    url: "https://prismwebstudio.in/website-designer-in-gorakhpur",
     telephone: "+918601825502",
     email: "business@mintx.online",
     address: {

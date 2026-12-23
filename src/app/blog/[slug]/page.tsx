@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = post.meta_title || post.title;
   const description = post.meta_description || post.excerpt;
-  const canonicalUrl = `https://prismwebstudio.mintx.online/blog/${post.slug}`;
-  const ogImage = post.image_url || 'https://prismwebstudio.mintx.online/og-image.png';
+  const canonicalUrl = `https://prismwebstudio.in/blog/${post.slug}`;
+  const ogImage = post.image_url || 'https://prismwebstudio.in/og-image.png';
 
   return {
     title,
@@ -79,27 +79,27 @@ export default async function BlogPostPage({ params }: PageProps) {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.meta_description || post.excerpt,
-    image: post.image_url ? [post.image_url] : ['https://prismwebstudio.mintx.online/og-image.png'],
+    image: post.image_url ? [post.image_url] : ['https://prismwebstudio.in/og-image.png'],
     datePublished: post.published_at || new Date().toISOString(),
     dateModified: post.published_at || new Date().toISOString(),
     author: {
       '@type': 'Person',
       name: post.author_name || 'Prince Yadav',
       jobTitle: 'Founder & Lead Systems Architect',
-      url: 'https://prismwebstudio.mintx.online/about',
+      url: 'https://prismwebstudio.in/about',
     },
     publisher: {
       '@type': 'Organization',
       name: 'Prism Web Studio',
-      url: 'https://prismwebstudio.mintx.online',
+      url: 'https://prismwebstudio.in',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://prismwebstudio.mintx.online/favicon.ico',
+        url: 'https://prismwebstudio.in/favicon.ico',
       },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://prismwebstudio.mintx.online/blog/${post.slug}`,
+      '@id': `https://prismwebstudio.in/blog/${post.slug}`,
     },
   };
 

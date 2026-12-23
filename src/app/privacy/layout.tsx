@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     'Read the Prism Web Studio Privacy Policy and Identity Protection Protocol detailing how we collect, process, and safeguard your personal data.',
   alternates: {
-    canonical: 'https://prismwebstudio.mintx.online/privacy',
+    canonical: 'https://prismwebstudio.in/privacy',
   },
 };
 

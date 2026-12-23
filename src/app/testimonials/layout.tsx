@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     'Read verified client testimonials and measurable business outcomes achieved by Prism Web Studio across Gorakhpur, Purvanchal, and India.',
   alternates: {
-    canonical: 'https://prismwebstudio.mintx.online/testimonials',
+    canonical: 'https://prismwebstudio.in/testimonials',
   },
 };
 
