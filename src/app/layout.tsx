@@ -9,6 +9,7 @@ import MobileBottomCtaBar from '@/components/layout/MobileBottomCtaBar';
 import { Toaster } from '@/components/ui/toaster';
 import { AnalyticsTracker } from '@/components/analytics/AnalyticsTracker';
 import { Analytics } from '@vercel/analytics/next';
+import { siteConfig } from '@/lib/site-config';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -27,28 +28,29 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://prismwebstudio.in'),
-  applicationName: 'Prism Web Studio',
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
   title: {
-    default: 'Prism Web Studio | Custom Web Development & AI Engineering Agency Gorakhpur',
-    template: '%s | Prism Web Studio',
+    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
   },
   description:
-    'Prism Web Studio is Gorakhpur’s premier digital engineering agency. We engineer ultra-fast Next.js websites, custom web apps, and autonomous AI automation systems for businesses in Gorakhpur and worldwide.',
+    'Prism Web Studio engineers ultra-fast Next.js websites, multi-tenant SaaS platforms, and autonomous AI automation systems for ambitious businesses across India, UAE, the United States, and the United Kingdom — headquartered in India.',
   keywords: [
     'Prism Web Studio',
-    'Web Development Company in Gorakhpur',
-    'Website Designer in Gorakhpur',
-    'Best SEO Agency Gorakhpur',
+    'Next.js Development Agency',
     'Custom Next.js Web Development',
-    'AI Automation Agency Gorakhpur',
-    'Software Development Company Gorakhpur Uttar Pradesh',
+    'SaaS Engineering Agency India',
+    'AI Automation Agency',
+    'WhatsApp AI Automation Systems',
+    'Web Development Company Dubai UAE',
+    'Technical SEO and GEO Agency',
+    'Full-Stack React TypeScript Agency',
     'Prince Yadav',
-    'Web Development Kushinagar UP',
   ],
-  authors: [{ name: 'Prince Yadav', url: 'https://prismwebstudio.in/about' }],
-  creator: 'Prism Web Studio',
-  publisher: 'Prism Web Studio',
+  authors: [{ name: siteConfig.founder.name, url: siteConfig.founder.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   formatDetection: {
     email: true,
     address: true,
@@ -56,28 +58,28 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: 'https://prismwebstudio.in',
-    siteName: 'Prism Web Studio',
-    title: 'Prism Web Studio | Custom Web Development & AI Engineering Agency Gorakhpur',
+    locale: 'en_IN',
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description:
-      'Prism Web Studio is Gorakhpur’s premier digital engineering agency. We engineer ultra-fast Next.js websites, custom web apps, and autonomous AI automation systems.',
+      'Prism Web Studio engineers ultra-fast Next.js websites, multi-tenant SaaS platforms, and autonomous AI automation systems for businesses across India, UAE, US & UK.',
     images: [
       {
-        url: 'https://prismwebstudio.in/og-image.png',
+        url: `${siteConfig.url}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'Prism Web Studio - Digital Engineering & AI Studio in Gorakhpur',
+        alt: `${siteConfig.name} - ${siteConfig.tagline}`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Prism Web Studio | Custom Web Development & AI Engineering Agency Gorakhpur',
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description:
-      'Prism Web Studio is Gorakhpur’s premier digital engineering agency. We engineer ultra-fast Next.js websites, custom web apps, and autonomous AI automation systems.',
-    images: ['https://prismwebstudio.in/og-image.png'],
-    creator: '@prismwebstudio',
+      'Prism Web Studio engineers ultra-fast Next.js websites, multi-tenant SaaS platforms, and autonomous AI automation systems for businesses across India, UAE, US & UK.',
+    images: [`${siteConfig.url}/og-image.png`],
+    creator: siteConfig.social.twitterHandle,
   },
   robots: {
     index: true,
@@ -91,44 +93,45 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://prismwebstudio.in',
+    canonical: siteConfig.url,
   },
   verification: {
-    google: '_rJd6IEVb97Qtr4J2oD69u_9ZbKSTd1D5T6YuzXSw2c',
+    google: siteConfig.googleVerification,
   },
 };
 
 const jsonLdLocalBusiness = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Prism Web Studio',
-  alternateName: 'Prism Web Studio Gorakhpur',
-  url: 'https://prismwebstudio.in',
-  logo: 'https://prismwebstudio.in/favicon.ico',
-  image: 'https://prismwebstudio.in/og-image.png',
+  '@type': ['Organization', 'ProfessionalService'],
+  name: siteConfig.name,
+  alternateName: 'Prism Web Studio',
+  url: siteConfig.url,
+  logo: `${siteConfig.url}/favicon.ico`,
+  image: `${siteConfig.url}/og-image.png`,
   description:
-    'Prism Web Studio is Gorakhpur’s premier digital engineering agency. We engineer ultra-fast Next.js web applications, custom software, and autonomous AI automation systems.',
+    'Prism Web Studio is a custom Next.js, multi-tenant SaaS, and AI automation agency headquartered in India, serving ambitious businesses across India, UAE, the United States, and the United Kingdom.',
   founder: {
     '@type': 'Person',
-    name: 'Prince Yadav',
-    jobTitle: 'Founder & Lead Systems Architect',
+    name: siteConfig.founder.name,
+    jobTitle: siteConfig.founder.jobTitle,
+    url: siteConfig.founder.url,
   },
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Civil Lines / Golghar Commercial Hub',
-    addressLocality: 'Gorakhpur',
-    addressRegion: 'Uttar Pradesh',
-    postalCode: '273001',
-    addressCountry: 'IN',
+    streetAddress: siteConfig.hq.streetAddress,
+    addressLocality: siteConfig.hq.addressLocality,
+    addressRegion: siteConfig.hq.addressRegion,
+    postalCode: siteConfig.hq.postalCode,
+    addressCountry: siteConfig.hq.addressCountry,
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: '26.7606',
-    longitude: '83.3732',
+    latitude: siteConfig.hq.latitude,
+    longitude: siteConfig.hq.longitude,
   },
-  telephone: '+91 86018 25502',
-  email: 'business@mintx.online',
-  priceRange: '₹14,999 - ₹69,999',
+  telephone: siteConfig.phone.display,
+  email: siteConfig.emails.business,
+  priceRange: '₹25,000 - ₹5,00,000+ | $1,500 - $25,000+',
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '4.9',
@@ -137,8 +140,8 @@ const jsonLdLocalBusiness = {
     worstRating: '1',
   },
   sameAs: [
-    'https://twitter.com/prismwebstudio',
-    'https://www.linkedin.com/company/prismwebstudio',
+    siteConfig.social.twitter,
+    siteConfig.social.linkedin,
   ],
   openingHoursSpecification: [
     {
@@ -150,6 +153,22 @@ const jsonLdLocalBusiness = {
   ],
   areaServed: [
     {
+      '@type': 'Country',
+      name: 'India',
+    },
+    {
+      '@type': 'Country',
+      name: 'United Arab Emirates',
+    },
+    {
+      '@type': 'Country',
+      name: 'United States',
+    },
+    {
+      '@type': 'Country',
+      name: 'United Kingdom',
+    },
+    {
       '@type': 'City',
       name: 'Gorakhpur',
     },
@@ -157,45 +176,41 @@ const jsonLdLocalBusiness = {
       '@type': 'State',
       name: 'Uttar Pradesh',
     },
-    {
-      '@type': 'Country',
-      name: 'India',
-    },
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Gorakhpur Web & SEO Services',
+    name: 'Global Web, SaaS & AI Engineering Services',
     itemListElement: [
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Web Development Company in Gorakhpur',
-          description: 'High-speed custom Next.js and React websites built for Gorakhpur businesses.',
+          name: 'Custom Next.js Web Development',
+          description: 'Sub-second Next.js and React web applications engineered for conversion, Core Web Vitals, and global scale.',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Website Designer in Gorakhpur',
-          description: 'Modern, mobile-friendly, and conversion-optimized UI/UX website design in Gorakhpur.',
+          name: 'AI Automation & WhatsApp Systems',
+          description: 'Autonomous AI agents, bilingual WhatsApp Business Cloud API workflows, and CRM lead automation systems.',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Best SEO Agency Gorakhpur',
-          description: 'Local Google Maps SEO, On-Page SEO, and top organic search ranking services in Gorakhpur.',
+          name: 'Multi-Tenant SaaS Engineering',
+          description: 'Production-grade SaaS platforms, admin dashboards, billing integrations, and PostgreSQL cloud architectures.',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'E-commerce & AI Automation Solutions',
-          description: 'Automated online stores, WhatsApp order alerts, and 24/7 AI customer support bots.',
+          name: 'Technical SEO & GEO',
+          description: 'Schema architecture, Core Web Vitals engineering, organic growth systems, and AI search engine optimization.',
         },
       },
     ],

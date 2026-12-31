@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { query } from '@/lib/db';
 import { sendEmail } from '@/lib/brevo';
+import { siteConfig } from '@/lib/site-config';
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'business@mintx.online';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || siteConfig.emails.business;
 
 function escapeHtml(value: unknown): string {
   return String(value ?? '')

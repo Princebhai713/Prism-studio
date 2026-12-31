@@ -18,6 +18,7 @@ import {
   Star,
   Users,
 } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Professional Website Designer in Gorakhpur | Modern UI/UX Design Agency",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     "Graphic & Web Design Gorakhpur",
   ],
   alternates: {
-    canonical: "https://prismwebstudio.in/website-designer-in-gorakhpur",
+    canonical: `${siteConfig.url}/website-designer-in-gorakhpur`,
   },
 };
 
@@ -41,24 +42,24 @@ export default function WebsiteDesignerGorakhpur() {
   const designerSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Prism Web Studio - Website Designer in Gorakhpur",
+    name: `${siteConfig.name} - Website Designer in Gorakhpur`,
     description:
       "Award-winning UI/UX website design agency in Gorakhpur crafting responsive, conversion-focused digital designs for local businesses.",
-    url: "https://prismwebstudio.in/website-designer-in-gorakhpur",
-    telephone: "+918601825502",
-    email: "business@mintx.online",
+    url: `${siteConfig.url}/website-designer-in-gorakhpur`,
+    telephone: siteConfig.phone.e164,
+    email: siteConfig.emails.business,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Civil Lines & Medical College Road Corridor",
-      addressLocality: "Gorakhpur",
-      addressRegion: "Uttar Pradesh",
-      postalCode: "273001",
-      addressCountry: "IN",
+      streetAddress: siteConfig.hq.streetAddress,
+      addressLocality: siteConfig.hq.addressLocality,
+      addressRegion: siteConfig.hq.addressRegion,
+      postalCode: siteConfig.hq.postalCode,
+      addressCountry: siteConfig.hq.addressCountry,
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 26.7606,
-      longitude: 83.3732,
+      latitude: Number(siteConfig.hq.latitude),
+      longitude: Number(siteConfig.hq.longitude),
     },
     areaServed: ["Gorakhpur", "Golghar", "Civil Lines", "Mohaddipur", "Purvanchal"],
   };
@@ -123,11 +124,11 @@ export default function WebsiteDesignerGorakhpur() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <a
-                href="tel:+918601825502"
+                href={`tel:${siteConfig.phone.e164}`}
                 className="w-full sm:w-auto px-8 py-4 bg-white border border-neutral-300 hover:border-neutral-950 text-neutral-900 font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-2"
               >
                 <Phone className="w-4 h-4 text-neutral-950" />
-                <span>Call: +91 86018 25502</span>
+                <span>Call: {siteConfig.phone.display}</span>
               </a>
             </div>
 
@@ -471,7 +472,7 @@ export default function WebsiteDesignerGorakhpur() {
               Get Free Design Consultation
             </Link>
             <a
-              href="tel:+918601825502"
+              href={`tel:${siteConfig.phone.e164}`}
               className="w-full sm:w-auto px-8 py-4 bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-white font-bold rounded-lg shadow-lg transition flex items-center justify-center gap-2"
             >
               <Phone className="w-4 h-4 text-white" />

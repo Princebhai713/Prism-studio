@@ -1,95 +1,111 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  ArrowRight, 
-  CheckCircle2, 
-  Code2, 
-  Cpu, 
-  Zap, 
-  ShieldCheck, 
-  Sparkles, 
-  Server, 
-  Layers, 
-  Search, 
-  Phone, 
+import {
+  ArrowRight,
+  Code2,
+  Cpu,
+  Sparkles,
+  Server,
+  Search,
+  Phone,
   ExternalLink,
   MapPin,
-  Rocket
+  Globe2,
+  Rocket,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
-import dynamic from 'next/dynamic';
 import HeroBentoShowcase from '@/components/home/HeroBentoShowcase';
 import HeroQuickQuote from '@/components/home/HeroQuickQuote';
+import TestimonialsSlider from '@/components/home/TestimonialsSlider';
 import { getProjects } from '@/features/content/actions/content';
+import { siteConfig, whatsappUrl } from '@/lib/site-config';
 
-const TestimonialsSlider = dynamic(
-  () => import('@/components/home/TestimonialsSlider'),
+export const revalidate = 3600;
+
+const comparisonRows = [
   {
-    loading: () => (
-      <div className="w-full min-h-[440px] animate-pulse bg-neutral-100/70 rounded-lg border border-neutral-200" />
-    ),
-  }
-);
+    parameter: 'Average Page Load Speed',
+    prism: '0.3s - 0.7s (Instant Edge Render)',
+    legacy: '2.8s - 6.5s (Heavy Database Queries)',
+  },
+  {
+    parameter: 'Google Core Web Vitals Score',
+    prism: '98 - 100/100 (Passes All Audits)',
+    legacy: '35 - 65/100 (Fails LCP & CLS)',
+  },
+  {
+    parameter: 'Security & Vulnerability Exposure',
+    prism: 'Bank-Grade (Static Edge, Zero SQL Risk)',
+    legacy: 'High Risk (Vulnerable Plugins & Exploits)',
+  },
+  {
+    parameter: 'Conversion Rate Benchmark',
+    prism: '3.8% - 6.2% Average Conversion',
+    legacy: '1.1% - 1.8% Standard Industry Average',
+  },
+  {
+    parameter: 'Code & Intellectual Property Ownership',
+    prism: '100% Client Owned (Zero License Fees)',
+    legacy: 'Platform Lock-In & Mandatory Monthly Add-ons',
+  },
+  {
+    parameter: 'Mobile Fluidity & User Experience',
+    prism: 'App-Like Navigation & Instant Caching',
+    legacy: 'Sluggish Screen Refreshes & Layout Shifts',
+  },
+];
+
+const homeFaqs = [
+  {
+    question: 'How long does a website development project take with Prism Web Studio?',
+    answer:
+      'Standard business showcase websites and landing pages are delivered in 5 to 7 working days. Custom e-commerce portals with Stripe, Wise, Razorpay International, and UPI / PhonePe integration require 10 to 14 days, while complex custom SaaS and web applications take 2 to 4 weeks with full quality assurance.',
+  },
+  {
+    question: 'Why should businesses choose custom Next.js development over WordPress or Shopify?',
+    answer:
+      'Custom Next.js applications eliminate bloated third-party plugins, security vulnerabilities, and sluggish database queries common in traditional CMS platforms. Next.js delivers sub-500ms load speeds, 99+ Core Web Vitals, complete code ownership, and up to 3x higher conversion rates without monthly plugin licensing fees.',
+  },
+  {
+    question: 'Which payment gateways do you support for India and international e-commerce?',
+    answer:
+      'For Indian merchants we integrate Razorpay, PhonePe, Google Pay, and UPI with 0% platform commission. For UAE, US, UK, and global brands we integrate Stripe, Wise & Razorpay International for multi-currency card and bank checkouts.',
+  },
+  {
+    question: 'Does Prism Web Studio offer WhatsApp alerts and AI automation for businesses?',
+    answer:
+      'Yes! We integrate automated WhatsApp Cloud API lead notifications, 24/7 AI customer inquiry bots, automated CRM customer follow-ups, and instant quotation calculators that save hours of manual operational time.',
+  },
+  {
+    question: 'Who owns the intellectual property and source code of the project?',
+    answer:
+      'You own 100% of the customized source code, visual designs, database schemas, and creative assets upon full milestone payment. We provide complete GitHub repository transfer with zero vendor lock-in.',
+  },
+  {
+    question: 'Where is Prism Web Studio located and which regions do you serve?',
+    answer:
+      `Prism Web Studio is headquartered at ${siteConfig.hq.formatted}. We engineer custom web platforms, SaaS applications, and AI automations for clients across India, the United Arab Emirates, the United States, and the United Kingdom.`,
+  },
+];
 
 const homeFaqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'How long does a website development project take with Prism Web Studio?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Standard business showcase websites and landing pages are delivered in 5 to 7 working days. Custom e-commerce portals with PhonePe/GPay UPI integration require 10 to 14 days, while complex custom web applications take 2 to 4 weeks with full quality assurance.',
-      },
+  mainEntity: homeFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
     },
-    {
-      '@type': 'Question',
-      name: 'Why should businesses choose custom Next.js development over WordPress or Shopify?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Custom Next.js applications eliminate bloated third-party plugins, security vulnerabilities, and sluggish database queries common in traditional CMS platforms. Next.js delivers sub-500ms load speeds, perfect 99+ Core Web Vitals, complete code ownership, and 3x higher conversion rates without monthly plugin licensing fees.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does Prism Web Studio offer WhatsApp alerts and AI automation for businesses?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes! We integrate automated WhatsApp lead notifications, 24/7 AI customer inquiry bots, automated CRM customer follow-ups, and instant quotation calculators that save hours of manual operational time.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Who owns the intellectual property and source code of the project?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'You own 100% of the customized frontend source code, visual designs, database schemas, and creative assets upon full milestone payment. We provide complete GitHub repository transfer with zero vendor lock-in.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Where is Prism Web Studio located and which regions do you serve?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Prism Web Studio is headquartered in Civil Lines / Golghar Commercial Hub, Gorakhpur, Uttar Pradesh (UP 273001), with our regional engineering lab in Kushinagar. We actively serve businesses across Gorakhpur, Deoria, Basti, Maharajganj, Lucknow, as well as pan-India and international clients.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do you provide post-launch maintenance and technical support?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Every project includes an initial 30-day comprehensive bug-fix warranty. Additionally, we provide ongoing retainer packages covering 24/7 uptime monitoring, security patches, edge cache optimization, and continuous feature expansion.',
-      },
-    },
-  ],
+  })),
 };
 
 export default async function HomePage() {
   const projects = await getProjects();
-  const featuredProjects = projects.slice(0, 3);
+  const liveProjects = projects.filter((p: any) => !p.is_concept);
+  const featuredProjects = (liveProjects.length >= 3 ? liveProjects : projects).slice(0, 3);
 
   return (
     <div className="space-y-0 bg-white text-neutral-900">
@@ -97,45 +113,51 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
       />
-      
-      {/* ==================== 1. HERO SECTION WITH MONOCHROME DOT-MATRIX & BENTO SHOWCASE ==================== */}
+
+      {/* ==================== 1. HERO SECTION ==================== */}
       <section className="relative pt-16 pb-20 md:pb-24 border-b border-neutral-200/80 bg-gradient-to-b from-neutral-50/80 via-white to-white overflow-hidden">
-        {/* Subtle Engineering Dot-Matrix Pattern */}
-        <div 
+        <div
           className="absolute inset-0 pointer-events-none opacity-20"
           style={{
             backgroundImage: `radial-gradient(#18181b 1.2px, transparent 1.2px), radial-gradient(#71717a 1px, transparent 1px)`,
             backgroundSize: '36px 36px',
-            backgroundPosition: '0 0, 18px 18px'
+            backgroundPosition: '0 0, 18px 18px',
           }}
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-800 text-xs font-bold shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-neutral-900 animate-pulse"></span>
-                <span>Custom Next.js Websites • WhatsApp Lead Systems • Delivered in 5–7 Days</span>
+                <span>Serving India, UAE, US &amp; UK • HQ: {siteConfig.hq.short}</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-neutral-950 leading-[1.12]">
-                High-Converting Websites &amp; <br/>
-                <span className="text-neutral-950 underline decoration-neutral-300 decoration-2 underline-offset-8">WhatsApp Lead Systems</span>
+                Custom Next.js, SaaS &amp; <br />
+                <span className="text-neutral-950 underline decoration-neutral-300 decoration-2 underline-offset-8">
+                  AI Automation Agency
+                </span>
               </h1>
-              
+
               <p className="text-base sm:text-lg text-neutral-700 leading-relaxed max-w-2xl font-normal">
-                Built to rank on Google and turn visitors into WhatsApp inquiries and phone calls — delivered in 5–7 days. Powered by fast Next.js technology, 99+ Core Web Vitals, and 100% code ownership with zero bloated templates.
+                We engineer high-converting Next.js web applications, international e-commerce platforms, and autonomous AI lead systems for ambitious brands across India, UAE, US &amp; UK — with sub-second speed, 99+ Core Web Vitals, and 100% code ownership.
               </p>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-neutral-600 pt-1">
-                <span className="text-neutral-600">Serving Purvanchal &amp; Pan-India:</span>
-                <Link href="/web-development-company-in-gorakhpur" className="text-neutral-900 hover:underline">Web Development Gorakhpur</Link>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-semibold text-neutral-600 pt-1">
+                <span className="text-neutral-500">Specialties:</span>
+                <Link href="/nextjs-development-agency" className="text-neutral-900 hover:underline">
+                  Next.js Development
+                </Link>
                 <span>•</span>
-                <Link href="/website-designer-in-gorakhpur" className="text-neutral-900 hover:underline">Website Designer</Link>
+                <Link href="/ai-automation-agency" className="text-neutral-900 hover:underline">
+                  AI Automation
+                </Link>
                 <span>•</span>
-                <Link href="/seo-services-in-gorakhpur" className="text-neutral-900 hover:underline">Google Maps SEO</Link>
+                <Link href="/web-development-company-dubai-uae" className="text-neutral-900 hover:underline">
+                  Dubai &amp; UAE Web Dev
+                </Link>
               </div>
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -150,11 +172,11 @@ export default async function HomePage() {
                 </Link>
 
                 <a
-                  href="tel:+918601825502"
+                  href={`tel:${siteConfig.phone.e164}`}
                   className="inline-flex items-center gap-2 px-6 py-4 text-sm font-bold text-neutral-900 bg-white hover:bg-neutral-50 border border-neutral-300 rounded-lg shadow-sm transition active:scale-95 min-h-[48px]"
                 >
                   <Phone className="w-4 h-4 text-neutral-950" />
-                  <span>Call: +91 86018 25502</span>
+                  <span>Call: {siteConfig.phone.display}</span>
                 </a>
               </div>
 
@@ -182,12 +204,11 @@ export default async function HomePage() {
             <div className="lg:col-span-5">
               <HeroBentoShowcase />
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* ==================== 2. CORE CAPABILITIES (BESPOKE ENGINEERING BENTO) ==================== */}
+      {/* ==================== 2. CORE CAPABILITIES ==================== */}
       <section className="py-16 md:py-24 bg-white border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
@@ -198,14 +219,14 @@ export default async function HomePage() {
               Modern Web Systems &amp; Revenue Engines
             </h2>
             <p className="text-base text-neutral-600 leading-relaxed font-normal">
-              We replace bloated WordPress plugins and sluggish CMS templates with clean, modular Next.js architecture built to scale your business.
+              We replace bloated WordPress plugins and sluggish CMS templates with clean, modular Next.js architecture built to scale globally.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {/* Service 1: Next.js Engineering */}
-            <Link 
-              href="/web-development-company-in-gorakhpur"
+            {/* Service 1 */}
+            <Link
+              href="/nextjs-development-agency"
               className="p-6 sm:p-7 rounded-lg border border-neutral-200/90 bg-white shadow-sm hover:shadow-xl hover:border-neutral-950 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
             >
               <div>
@@ -218,10 +239,10 @@ export default async function HomePage() {
                   </span>
                 </div>
                 <h3 className="text-xl font-bold text-neutral-950 mb-2 group-hover:text-neutral-700 transition">
-                  Full-Stack Next.js 15 &amp; Web Apps
+                  Full-Stack Next.js 15 &amp; SaaS Apps
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-5">
-                  Bespoke web applications engineered with Next.js 15, React 19 &amp; TypeScript. Sub-500ms edge rendering, zero database latency, and flawless 100/100 Core Web Vitals.
+                  Bespoke web applications engineered with Next.js 15, React 19 &amp; TypeScript. Sub-500ms edge rendering, zero database latency, and flawless Core Web Vitals.
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-6">
                   {['Next.js 15', 'React 19', 'TypeScript', 'Tailwind'].map((tag) => (
@@ -232,14 +253,14 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 group-hover:underline underline-offset-4 min-h-[44px]">
-                <span>Explore Web Architecture</span>
+                <span>Explore Next.js Agency</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>
 
-            {/* Service 2: AI & WhatsApp Automations */}
-            <Link 
-              href="/services"
+            {/* Service 2 */}
+            <Link
+              href="/ai-automation-agency"
               className="p-6 sm:p-7 rounded-lg border border-neutral-200/90 bg-white shadow-sm hover:shadow-xl hover:border-neutral-950 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
             >
               <div>
@@ -255,10 +276,10 @@ export default async function HomePage() {
                   Autonomous AI Agents &amp; WhatsApp CRM
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-5">
-                  Direct WhatsApp Cloud API integrations, automated customer lead capture, instant quote calculators, and autonomous support workflows that convert visitors around the clock.
+                  Direct WhatsApp Cloud API integrations, automated lead capture, instant quote calculators, and LLM support workflows that convert visitors around the clock.
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-6">
-                  {['WhatsApp API', 'Claude / GPT-4o', 'Lead Webhooks', 'Instant Quotes'].map((tag) => (
+                  {['WhatsApp API', 'LLM Agents', 'Lead Webhooks', 'CRM Sync'].map((tag) => (
                     <span key={tag} className="text-[10px] font-bold bg-neutral-100 text-neutral-800 px-2.5 py-1 rounded-md">
                       {tag}
                     </span>
@@ -266,13 +287,13 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 group-hover:underline underline-offset-4 min-h-[44px]">
-                <span>Explore AI Systems</span>
+                <span>Explore AI Automation</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>
 
-            {/* Service 3: High-Scale E-Commerce */}
-            <Link 
+            {/* Service 3 */}
+            <Link
               href="/services"
               className="p-6 sm:p-7 rounded-lg border border-neutral-200/90 bg-white shadow-sm hover:shadow-xl hover:border-neutral-950 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
             >
@@ -286,13 +307,13 @@ export default async function HomePage() {
                   </span>
                 </div>
                 <h3 className="text-xl font-bold text-neutral-950 mb-2 group-hover:text-neutral-700 transition">
-                  High-Scale E-Commerce &amp; UPI Checkouts
+                  Global E-Commerce &amp; Multi-Currency Checkout
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-5">
-                  Direct-to-consumer digital storefronts with seamless PhonePe, Google Pay, and UPI payments. Automated WhatsApp order updates, real-time inventory, and 100% code ownership.
+                  High-scale D2C storefronts powered by Stripe, Wise &amp; Razorpay International alongside UPI / PhonePe. Automated order updates, inventory, and 100% code ownership.
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-6">
-                  {['PhonePe / GPay', 'PostgreSQL', '0% Commission', 'Order Tracking'].map((tag) => (
+                  {['Stripe / Wise', 'Razorpay Int.', 'UPI / PhonePe', '0% Commission'].map((tag) => (
                     <span key={tag} className="text-[10px] font-bold bg-neutral-100 text-neutral-800 px-2.5 py-1 rounded-md">
                       {tag}
                     </span>
@@ -300,14 +321,14 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 group-hover:underline underline-offset-4 min-h-[44px]">
-                <span>Explore Online Stores</span>
+                <span>Explore E-Commerce</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>
 
-            {/* Service 4: Technical SEO & Authority */}
-            <Link 
-              href="/seo-services-in-gorakhpur"
+            {/* Service 4 */}
+            <Link
+              href="/web-development-company-dubai-uae"
               className="p-6 sm:p-7 rounded-lg border border-neutral-200/90 bg-white shadow-sm hover:shadow-xl hover:border-neutral-950 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
             >
               <div>
@@ -316,17 +337,17 @@ export default async function HomePage() {
                     <Sparkles className="w-6 h-6" />
                   </div>
                   <span className="text-[10px] font-mono font-bold text-neutral-800 bg-neutral-100 border border-neutral-200 px-2 py-0.5 rounded-full">
-                    Rank #1 Google
+                    UAE &amp; Global
                   </span>
                 </div>
                 <h3 className="text-xl font-bold text-neutral-950 mb-2 group-hover:text-neutral-700 transition">
-                  Programmatic Technical SEO &amp; Google 3-Pack
+                  Enterprise Web &amp; Technical SEO
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-5">
-                  Google Maps 3-Pack domination, rich JSON-LD semantic schemas, high-intent buyer keyword strategy, and technical audits engineered to capture inbound commercial calls.
+                  International corporate platforms, rich JSON-LD structured data, high-intent keyword architecture, and technical SEO audits engineered for inbound leads.
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-6">
-                  {['Google 3-Pack', 'JSON-LD Schema', 'Lighthouse 100', 'Local Citations'].map((tag) => (
+                  {['Dubai / UAE', 'JSON-LD Schema', 'Lighthouse 100', 'Global SEO'].map((tag) => (
                     <span key={tag} className="text-[10px] font-bold bg-neutral-100 text-neutral-800 px-2.5 py-1 rounded-md">
                       {tag}
                     </span>
@@ -334,7 +355,7 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 group-hover:underline underline-offset-4 min-h-[44px]">
-                <span>Check SEO Strategy</span>
+                <span>Explore Global Web Dev</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>
@@ -342,7 +363,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ==================== 3. ARCHITECTURAL COMPARISON (WHY NEXT.JS BEATS CMS) ==================== */}
+      {/* ==================== 3. SINGLE SEMANTIC RESPONSIVE COMPARISON TABLE ==================== */}
       <section className="cv-auto py-16 md:py-24 bg-neutral-50 border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16 space-y-3">
@@ -353,193 +374,59 @@ export default async function HomePage() {
               Why High-Growth Brands Choose Prism Over Traditional CMS
             </h2>
             <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-normal">
-              Modern search engines and high-intent clients demand sub-second speed, zero security exposure, and flawless Core Web Vitals. Here is how our custom Next.js stack compares to standard WordPress and generic page builders.
+              Modern search engines and high-intent clients demand sub-second speed, zero security exposure, and strong Core Web Vitals. Here is how our custom Next.js stack compares to standard WordPress and generic page builders.
             </p>
           </div>
 
-          {/* Desktop Table View (Hidden on mobile) */}
-          <div className="hidden md:block overflow-x-auto rounded-lg border border-neutral-200 bg-white shadow-sm">
-            <table className="w-full text-left border-collapse">
-              <thead>
+          <div className="md:overflow-x-auto md:rounded-lg md:border md:border-neutral-200 md:bg-white md:shadow-sm">
+            <table className="w-full text-left border-collapse block md:table">
+              <thead className="hidden md:table-header-group">
                 <tr className="border-b border-neutral-200 bg-neutral-100 text-xs font-bold uppercase tracking-wider text-neutral-700">
-                  <th className="py-5 px-6">Benchmark Parameter</th>
-                  <th className="py-5 px-6 text-neutral-950 bg-neutral-200/50 font-black">Prism Custom Architecture (Next.js)</th>
-                  <th className="py-5 px-6 text-neutral-600">WordPress / Generic Builders</th>
+                  <th scope="col" className="py-5 px-6">Benchmark Parameter</th>
+                  <th scope="col" className="py-5 px-6 text-neutral-950 bg-neutral-200/50 font-black">
+                    Prism Custom Architecture (Next.js)
+                  </th>
+                  <th scope="col" className="py-5 px-6 text-neutral-600">
+                    WordPress / Generic Builders
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-100 text-sm text-neutral-700">
-                <tr>
-                  <td className="py-4 px-6 font-bold text-neutral-950">Average Page Load Speed</td>
-                  <td className="py-4 px-6 font-bold text-neutral-950 bg-neutral-50/70">
-                    <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500"></span>0.3s - 0.7s (Instant Edge Render)</span>
-                  </td>
-                  <td className="py-4 px-6 text-neutral-500 font-medium">2.8s - 6.5s (Heavy Database Queries)</td>
-                </tr>
-                <tr>
-                  <td className="py-4 px-6 font-bold text-neutral-950">Google Core Web Vitals Score</td>
-                  <td className="py-4 px-6 font-bold text-neutral-950 bg-neutral-50/70">
-                    <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500"></span>98 - 100/100 (Passes All Audits)</span>
-                  </td>
-                  <td className="py-4 px-6 text-neutral-500 font-medium">35 - 65/100 (Fails LCP &amp; CLS)</td>
-                </tr>
-                <tr>
-                  <td className="py-4 px-6 font-bold text-neutral-950">Security &amp; Vulnerability Exposure</td>
-                  <td className="py-4 px-6 font-bold text-neutral-950 bg-neutral-50/70">
-                    <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500"></span>Bank-Grade (Static Edge, Zero SQL Risk)</span>
-                  </td>
-                  <td className="py-4 px-6 text-neutral-500 font-medium">High Risk (Vulnerable Plugins &amp; Exploits)</td>
-                </tr>
-                <tr>
-                  <td className="py-4 px-6 font-bold text-neutral-950">Conversion Rate Benchmark</td>
-                  <td className="py-4 px-6 font-bold text-neutral-950 bg-neutral-50/70">
-                    <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500"></span>3.8% - 6.2% Average Conversion</span>
-                  </td>
-                  <td className="py-4 px-6 text-neutral-500 font-medium">1.1% - 1.8% Standard Industry Average</td>
-                </tr>
-                <tr>
-                  <td className="py-4 px-6 font-bold text-neutral-950">Code &amp; Intellectual Property Ownership</td>
-                  <td className="py-4 px-6 font-bold text-neutral-950 bg-neutral-50/70">
-                    <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500"></span>100% Client Owned (Zero License Fees)</span>
-                  </td>
-                  <td className="py-4 px-6 text-neutral-500 font-medium">Platform Lock-In &amp; Mandatory Monthly Add-ons</td>
-                </tr>
-                <tr>
-                  <td className="py-4 px-6 font-bold text-neutral-950">Mobile Fluidity &amp; User Experience</td>
-                  <td className="py-4 px-6 font-bold text-neutral-950 bg-neutral-50/70">
-                    <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500"></span>App-Like Navigation &amp; Instant Caching</span>
-                  </td>
-                  <td className="py-4 px-6 text-neutral-500 font-medium">Sluggish Screen Refreshes &amp; Layout Shifts</td>
-                </tr>
+              <tbody className="block md:table-row-group space-y-4 md:space-y-0 md:divide-y md:divide-neutral-100 text-sm text-neutral-700">
+                {comparisonRows.map((row) => (
+                  <tr
+                    key={row.parameter}
+                    className="block md:table-row rounded-lg md:rounded-none border border-neutral-200 md:border-0 bg-white p-4 md:p-0 shadow-sm md:shadow-none"
+                  >
+                    <th
+                      scope="row"
+                      className="block md:table-cell pb-2.5 mb-2.5 border-b border-neutral-100 md:border-b-0 md:mb-0 md:py-4 md:px-6 font-extrabold md:font-bold text-sm text-neutral-950"
+                    >
+                      {row.parameter}
+                    </th>
+                    <td
+                      data-label="Prism Next.js"
+                      className="block md:table-cell p-3 mb-2 md:mb-0 rounded-lg md:rounded-none bg-neutral-100/80 md:bg-neutral-50/70 md:py-4 md:px-6 font-bold text-neutral-950 before:content-[attr(data-label)] before:block before:text-[10px] before:uppercase before:tracking-wider before:text-neutral-600 before:mb-1 md:before:content-none"
+                    >
+                      <span className="inline-flex items-center gap-2 text-xs sm:text-sm">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                        <span>{row.prism}</span>
+                      </span>
+                    </td>
+                    <td
+                      data-label="WordPress / Builders"
+                      className="block md:table-cell p-3 rounded-lg md:rounded-none bg-neutral-50 md:bg-transparent md:py-4 md:px-6 text-neutral-600 md:text-neutral-500 font-medium text-xs sm:text-sm before:content-[attr(data-label)] before:block before:text-[10px] before:uppercase before:tracking-wider before:text-neutral-500 before:mb-1 md:before:content-none"
+                    >
+                      {row.legacy}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
-          </div>
-
-          {/* Mobile Responsive Card Comparison Format */}
-          <div className="md:hidden space-y-4">
-            {/* Card 1: Page Speed */}
-            <div className="bg-white rounded-lg border border-neutral-200 p-4 shadow-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-                <span className="font-extrabold text-sm text-neutral-950">Average Page Load Speed</span>
-                <Zap className="w-4 h-4 text-neutral-950" />
-              </div>
-              <div className="space-y-2">
-                <div className="p-3 bg-neutral-100 border border-neutral-200 rounded-lg space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-extrabold text-neutral-950 uppercase tracking-wide">Prism Next.js</span>
-                    <span className="text-[11px] font-black text-neutral-950 bg-white px-2 py-0.5 rounded border border-neutral-300">0.3s - 0.7s</span>
-                  </div>
-                  <p className="text-xs text-neutral-700 font-medium pt-1">Instant Edge Render with zero latency</p>
-                </div>
-                <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-neutral-600 uppercase tracking-wide">WordPress / Builders</span>
-                    <span className="text-[11px] font-bold text-neutral-600 bg-white px-2 py-0.5 rounded border border-neutral-200">2.8s - 6.5s</span>
-                  </div>
-                  <p className="text-xs text-neutral-500 font-normal pt-1">Heavy database queries and bloated PHP</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2: Core Web Vitals */}
-            <div className="bg-white rounded-lg border border-neutral-200 p-4 shadow-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-                <span className="font-extrabold text-sm text-neutral-950">Google Core Web Vitals</span>
-                <Sparkles className="w-4 h-4 text-neutral-950" />
-              </div>
-              <div className="space-y-2">
-                <div className="p-3 bg-neutral-100 border border-neutral-200 rounded-lg space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-extrabold text-neutral-950 uppercase tracking-wide">Prism Next.js</span>
-                    <span className="text-[11px] font-black text-neutral-950 bg-white px-2 py-0.5 rounded border border-neutral-300">98 - 100 / 100</span>
-                  </div>
-                  <p className="text-xs text-neutral-700 font-medium pt-1">Passes all Google audits with perfect signals</p>
-                </div>
-                <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-neutral-600 uppercase tracking-wide">WordPress / Builders</span>
-                    <span className="text-[11px] font-bold text-neutral-600 bg-white px-2 py-0.5 rounded border border-neutral-200">35 - 65 / 100</span>
-                  </div>
-                  <p className="text-xs text-neutral-500 font-normal pt-1">Fails LCP &amp; CLS layout shifts on mobile</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 3: Security */}
-            <div className="bg-white rounded-lg border border-neutral-200 p-4 shadow-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-                <span className="font-extrabold text-sm text-neutral-950">Security &amp; Vulnerability</span>
-                <ShieldCheck className="w-4 h-4 text-neutral-950" />
-              </div>
-              <div className="space-y-2">
-                <div className="p-3 bg-neutral-100 border border-neutral-200 rounded-lg space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-extrabold text-neutral-950 uppercase tracking-wide">Prism Next.js</span>
-                    <span className="text-[11px] font-black text-neutral-950 bg-white px-2 py-0.5 rounded border border-neutral-300">Bank-Grade</span>
-                  </div>
-                  <p className="text-xs text-neutral-700 font-medium pt-1">Static Edge serverless, zero SQL injection risk</p>
-                </div>
-                <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-neutral-600 uppercase tracking-wide">WordPress / Builders</span>
-                    <span className="text-[11px] font-bold text-neutral-600 bg-white px-2 py-0.5 rounded border border-neutral-200">High Risk</span>
-                  </div>
-                  <p className="text-xs text-neutral-500 font-normal pt-1">Vulnerable plugins and frequent database exploits</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 4: Conversion Rate */}
-            <div className="bg-white rounded-lg border border-neutral-200 p-4 shadow-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-                <span className="font-extrabold text-sm text-neutral-950">Conversion Rate Benchmark</span>
-                <CheckCircle2 className="w-4 h-4 text-neutral-950" />
-              </div>
-              <div className="space-y-2">
-                <div className="p-3 bg-neutral-100 border border-neutral-200 rounded-lg space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-extrabold text-neutral-950 uppercase tracking-wide">Prism Next.js</span>
-                    <span className="text-[11px] font-black text-neutral-950 bg-white px-2 py-0.5 rounded border border-neutral-300">3.8% - 6.2%</span>
-                  </div>
-                  <p className="text-xs text-neutral-700 font-medium pt-1">3x higher conversion from sub-second speed</p>
-                </div>
-                <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-neutral-600 uppercase tracking-wide">WordPress / Builders</span>
-                    <span className="text-[11px] font-bold text-neutral-600 bg-white px-2 py-0.5 rounded border border-neutral-200">1.1% - 1.8%</span>
-                  </div>
-                  <p className="text-xs text-neutral-500 font-normal pt-1">Standard sluggish conversion rates</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 5: IP Ownership */}
-            <div className="bg-white rounded-lg border border-neutral-200 p-4 shadow-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-                <span className="font-extrabold text-sm text-neutral-950">Code &amp; IP Ownership</span>
-                <Layers className="w-4 h-4 text-neutral-950" />
-              </div>
-              <div className="space-y-2">
-                <div className="p-3 bg-neutral-100 border border-neutral-200 rounded-lg space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-extrabold text-neutral-950 uppercase tracking-wide">Prism Next.js</span>
-                    <span className="text-[11px] font-black text-neutral-950 bg-white px-2 py-0.5 rounded border border-neutral-300">100% Owned</span>
-                  </div>
-                  <p className="text-xs text-neutral-700 font-medium pt-1">Zero vendor lock-in, full GitHub transfer</p>
-                </div>
-                <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-neutral-600 uppercase tracking-wide">WordPress / Builders</span>
-                    <span className="text-[11px] font-bold text-neutral-600 bg-white px-2 py-0.5 rounded border border-neutral-200">Locked-in</span>
-                  </div>
-                  <p className="text-xs text-neutral-500 font-normal pt-1">Monthly plugin licenses and platform dependency</p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* ==================== 4. GEOGRAPHIC AUTHORITY (INDIA & GLOBAL) ==================== */}
+      {/* ==================== 4. GLOBAL REACH & ENGINEERING HQ ==================== */}
       <section className="cv-auto py-16 md:py-20 bg-white border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -548,23 +435,23 @@ export default async function HomePage() {
                 Enterprise Standards with Direct Engineering Accountability
               </h2>
               <p className="text-base text-neutral-600 leading-relaxed font-normal">
-                Prism Web Studio delivers top-tier software engineering for national and international clients, powered by our physical presence in Uttar Pradesh (Gorakhpur Commercial HQ &amp; Kushinagar Engineering Lab). Whether scaling a D2C brand or launching an enterprise SaaS portal, you work directly with senior systems architects.
+                Prism Web Studio delivers full-stack web engineering and AI automation for clients across India, the UAE, the United States, and the United Kingdom — operating from our headquarters in {siteConfig.hq.formatted}. Whether launching an international SaaS MVP or scaling an e-commerce flagship, you work directly with senior engineers.
               </p>
               <p className="text-sm text-neutral-600 leading-relaxed font-normal">
-                By combining modern engineering standards with local market understanding, our clients receive top 1% website quality at unbeatable return on investment.
+                International invoicing and milestone payments are supported seamlessly via {siteConfig.payments.global}, as well as {siteConfig.payments.india} for domestic partners.
               </p>
               <div className="pt-2 flex flex-wrap gap-3 text-xs font-bold text-neutral-800">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-neutral-100 border border-neutral-200">
-                  <MapPin className="w-3.5 h-3.5 text-neutral-950 shrink-0" />
-                  <span>Gorakhpur HQ (Civil Lines / Golghar)</span>
+                  <Globe2 className="w-3.5 h-3.5 text-neutral-950 shrink-0" />
+                  <span>India, UAE, US &amp; UK</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-neutral-100 border border-neutral-200">
-                  <Cpu className="w-3.5 h-3.5 text-neutral-950 shrink-0" />
-                  <span>Purvanchal Lab (Kushinagar)</span>
+                  <MapPin className="w-3.5 h-3.5 text-neutral-950 shrink-0" />
+                  <span>HQ: {siteConfig.hq.short}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-neutral-100 border border-neutral-200">
                   <Rocket className="w-3.5 h-3.5 text-neutral-950 shrink-0" />
-                  <span>Serving Purvanchal &amp; Pan-India</span>
+                  <span>Stripe, Wise &amp; Razorpay</span>
                 </span>
               </div>
             </div>
@@ -595,7 +482,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ==================== 5. FEATURED CLIENT BLUEPRINTS ==================== */}
+      {/* ==================== 5. FEATURED LIVE CLIENT PROJECTS ==================== */}
       <section className="cv-auto py-16 md:py-24 bg-white border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-12 md:mb-16">
@@ -604,10 +491,10 @@ export default async function HomePage() {
                 Proven Track Record
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-950 tracking-tight mt-3">
-                Featured Engineering Blueprints
+                Featured Live Client Projects
               </h2>
               <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-2xl font-normal">
-                Real-world solutions engineered for real-world enterprise growth. Explore our technical case studies.
+                Real-world production platforms engineered for clients in Dubai, India, and beyond.
               </p>
             </div>
             <Link
@@ -621,19 +508,18 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredProjects.map((p: any) => {
-              const techStack = Array.isArray(p.tech_stack) 
-                ? p.tech_stack 
-                : typeof p.tech_stack === 'string' 
-                  ? JSON.parse(p.tech_stack) 
+              const techStack = Array.isArray(p.tech_stack)
+                ? p.tech_stack
+                : typeof p.tech_stack === 'string'
+                  ? JSON.parse(p.tech_stack)
                   : [];
 
               return (
-                <div 
+                <div
                   key={p.id || p.slug}
                   className="group rounded-lg border border-neutral-200 bg-white p-6 shadow-sm hover:shadow-xl hover:border-neutral-950 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    {/* Project Image Frame */}
                     <div className="relative rounded-lg overflow-hidden border border-neutral-200 bg-neutral-50 aspect-[16/10] mb-6 group/img">
                       <Image
                         src={p.image_url || 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop'}
@@ -641,7 +527,7 @@ export default async function HomePage() {
                         fill
                         className="object-cover transition-transform duration-700 group-hover/img:scale-105"
                       />
-                      
+
                       <div className="absolute top-3 left-3 z-10 flex gap-2">
                         {p.is_concept ? (
                           <span className="text-[10px] font-bold text-neutral-900 bg-neutral-100/95 backdrop-blur-sm border border-neutral-300 px-2.5 py-1 rounded-full">
@@ -664,7 +550,7 @@ export default async function HomePage() {
                     <h3 className="text-xl font-bold text-neutral-950 mb-2 group-hover:underline transition line-clamp-2 leading-snug">
                       <Link href={`/portfolio/${p.slug}`}>{p.title}</Link>
                     </h3>
-                    
+
                     <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-4 font-normal line-clamp-3">
                       {p.description}
                     </p>
@@ -681,7 +567,7 @@ export default async function HomePage() {
                     {techStack.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mb-5">
                         {techStack.slice(0, 4).map((tech: string) => (
-                          <span 
+                          <span
                             key={tech}
                             className="text-[10px] font-bold bg-neutral-100 text-neutral-800 px-2.5 py-1 rounded-md"
                           >
@@ -721,7 +607,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ==================== 6. SOCIAL PROOF & TESTIMONIALS (WITH AVATARS & MOBILE SLIDER) ==================== */}
+      {/* ==================== 6. SOCIAL PROOF & TESTIMONIALS ==================== */}
       <section className="cv-auto py-16 md:py-24 bg-neutral-50 border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
@@ -729,10 +615,10 @@ export default async function HomePage() {
               Verified Client Outcomes
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-neutral-950 tracking-tight">
-              Trusted by Ambitious Founders &amp; Local Market Leaders
+              Trusted by Ambitious Founders &amp; Global Teams
             </h2>
             <p className="text-base text-neutral-600 leading-relaxed font-normal">
-              Read how our sub-second Next.js web systems and autonomous AI solutions unlock measurable business growth.
+              Read how our sub-second Next.js web systems and AI automation solutions unlock measurable business growth.
             </p>
           </div>
 
@@ -740,128 +626,115 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ==================== 7. GORAKHPUR LOCAL BUSINESS DIRECTORY & HUBS ==================== */}
-      <section className="cv-auto py-16 md:py-24 bg-white border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+      {/* ==================== 7. GLOBAL PILLARS & REGIONAL HUB ==================== */}
+      <section className="cv-auto py-16 md:py-20 bg-white border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-800 bg-neutral-100 px-3.5 py-1 rounded-full border border-neutral-200">
-              Hyperlocal Gorakhpur Services
+              Specialized Practice Areas
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-neutral-950 tracking-tight">
-              Dedicated Web &amp; SEO Services for Gorakhpur
+              Global Service Pillars &amp; Regional Hub
             </h2>
             <p className="text-base text-neutral-600 leading-relaxed font-normal">
-              Explore specialized regional service hubs engineered to help businesses in Golghar, Civil Lines, Medical Road, and Purvanchal capture 100% of their local digital demand.
+              Dedicated landing hubs for international engineering engagements and our regional office in Gorakhpur, India.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12">
-            {/* Local Hub 1 */}
+          {/* Global Pillars */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Link
-              href="/web-development-company-in-gorakhpur"
-              className="p-6 sm:p-8 rounded-lg border border-neutral-200/90 bg-white hover:border-neutral-400 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer shadow-sm"
+              href="/nextjs-development-agency"
+              className="p-6 rounded-lg border border-neutral-200 bg-white hover:border-neutral-950 hover:shadow-lg transition group flex flex-col justify-between"
             >
               <div>
-                <div className="w-12 h-12 rounded-lg bg-neutral-100 text-neutral-950 border border-neutral-200 flex items-center justify-center mb-6 group-hover:bg-neutral-950 group-hover:text-white transition">
-                  <Code2 className="w-6 h-6" />
+                <div className="w-10 h-10 rounded-lg bg-neutral-100 border border-neutral-200 flex items-center justify-center mb-4 group-hover:bg-neutral-950 group-hover:text-white transition">
+                  <Code2 className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold text-neutral-950 mb-2 group-hover:text-neutral-700 transition">
-                  Web Development Company in Gorakhpur
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
-                  High-speed Next.js websites, custom eCommerce portals, and software for local businesses with guaranteed 100/100 Core Web Vitals and zero plugins.
+                <h3 className="text-lg font-bold text-neutral-950 mb-1.5">Next.js Development Agency</h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-4">
+                  Full-stack SaaS MVPs, App Router migrations, and sub-second marketing platforms for global startups and enterprises.
                 </p>
-                <div className="text-xs font-bold text-neutral-800 mb-6 flex items-center gap-1 font-mono">
-                  Starting at ₹14,999 • 5-7 Days Delivery
-                </div>
               </div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-white bg-neutral-950 group-hover:bg-neutral-800 px-5 py-3.5 rounded-lg transition text-center justify-center min-h-[48px] shadow-sm">
-                <span>View Web Dev Packages</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 group-hover:underline underline-offset-4">
+                <span>Explore Next.js Services</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             </Link>
 
-            {/* Local Hub 2 */}
             <Link
-              href="/website-designer-in-gorakhpur"
-              className="p-6 sm:p-8 rounded-lg border border-neutral-200/90 bg-white hover:border-neutral-400 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer shadow-sm"
+              href="/ai-automation-agency"
+              className="p-6 rounded-lg border border-neutral-200 bg-white hover:border-neutral-950 hover:shadow-lg transition group flex flex-col justify-between"
             >
               <div>
-                <div className="w-12 h-12 rounded-lg bg-neutral-100 text-neutral-950 border border-neutral-200 flex items-center justify-center mb-6 group-hover:bg-neutral-950 group-hover:text-white transition">
-                  <Sparkles className="w-6 h-6" />
+                <div className="w-10 h-10 rounded-lg bg-neutral-100 border border-neutral-200 flex items-center justify-center mb-4 group-hover:bg-neutral-950 group-hover:text-white transition">
+                  <Cpu className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold text-neutral-950 mb-2 group-hover:text-neutral-700 transition">
-                  Website Designer in Gorakhpur
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
-                  Award-winning mobile-first UI/UX designs, Figma interactive mockups, brand typography, and conversion-focused customer touchpoints.
+                <h3 className="text-lg font-bold text-neutral-950 mb-1.5">AI Automation Agency</h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-4">
+                  Autonomous RAG chatbots, WhatsApp Cloud API lead funnels, and custom LLM workflows built for 24/7 operations.
                 </p>
-                <div className="text-xs font-bold text-neutral-800 mb-6 flex items-center gap-1 font-mono">
-                  Custom UI/UX • 100% Mobile Responsive
-                </div>
               </div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-white bg-neutral-950 group-hover:bg-neutral-800 px-5 py-3.5 rounded-lg transition text-center justify-center min-h-[48px] shadow-sm">
-                <span>Explore Design Packages</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 group-hover:underline underline-offset-4">
+                <span>Explore AI Automation</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             </Link>
 
-            {/* Local Hub 3 */}
             <Link
-              href="/seo-services-in-gorakhpur"
-              className="p-6 sm:p-8 rounded-lg border border-neutral-200/90 bg-white hover:border-neutral-400 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer shadow-sm"
+              href="/web-development-company-dubai-uae"
+              className="p-6 rounded-lg border border-neutral-200 bg-white hover:border-neutral-950 hover:shadow-lg transition group flex flex-col justify-between"
             >
               <div>
-                <div className="w-12 h-12 rounded-lg bg-neutral-100 text-neutral-950 border border-neutral-200 flex items-center justify-center mb-6 group-hover:bg-neutral-950 group-hover:text-white transition">
-                  <Search className="w-6 h-6" />
+                <div className="w-10 h-10 rounded-lg bg-neutral-100 border border-neutral-200 flex items-center justify-center mb-4 group-hover:bg-neutral-950 group-hover:text-white transition">
+                  <Globe2 className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold text-neutral-950 mb-2 group-hover:text-neutral-700 transition">
-                  SEO Services in Gorakhpur
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
-                  Rank #1 on Google Maps (GMB 3-Pack) and Google Search. Drive inbound customer phone calls, store footfall, and high-ticket service leads.
+                <h3 className="text-lg font-bold text-neutral-950 mb-1.5">Web Development Dubai &amp; UAE</h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-4">
+                  Corporate luxury sites, bilingual English/Arabic portals, and Stripe-ready platforms tailored for Middle East markets.
                 </p>
-                <div className="text-xs font-bold text-neutral-800 mb-6 flex items-center gap-1 font-mono">
-                  Top 3 Google Maps Ranking • 30-60 Days
-                </div>
               </div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-white bg-neutral-950 group-hover:bg-neutral-800 px-5 py-3.5 rounded-lg transition text-center justify-center min-h-[48px] shadow-sm">
-                <span>Check Local SEO Plans</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 group-hover:underline underline-offset-4">
+                <span>Explore UAE Solutions</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             </Link>
           </div>
 
-          <div className="p-6 rounded-lg bg-neutral-50 border border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <h3 className="text-sm font-bold text-neutral-950">
-                Latest Gorakhpur Business Guides:
-              </h3>
-              <p className="text-xs text-neutral-600 mt-0.5">
-                Understand accurate pricing benchmarks and retail digital transformation in eastern UP.
-              </p>
+          {/* Compact Regional Hub Strip */}
+          <div className="p-5 sm:p-6 rounded-lg bg-neutral-50 border border-neutral-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-white border border-neutral-200 flex items-center justify-center shrink-0">
+                <MapPin className="w-4 h-4 text-neutral-950" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-neutral-950">Regional Hub — Gorakhpur, India</h3>
+                <p className="text-xs text-neutral-600">
+                  Dedicated local service pages for businesses operating near our headquarters.
+                </p>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               <Link
-                href="/blog/gorakhpur-website-cost-guide"
-                className="text-xs font-bold text-neutral-900 bg-white border border-neutral-300 hover:border-neutral-900 px-4 py-3 rounded-lg transition min-h-[48px] inline-flex items-center gap-1.5 shadow-sm active:scale-95"
+                href="/web-development-company-in-gorakhpur"
+                className="text-xs font-bold text-neutral-900 bg-white border border-neutral-300 hover:border-neutral-950 px-3.5 py-2.5 rounded-lg transition min-h-[44px] inline-flex items-center gap-1.5"
               >
-                <span>Website Cost Guide (2026)</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <Code2 className="w-3.5 h-3.5" />
+                <span>Web Dev Gorakhpur</span>
               </Link>
               <Link
-                href="/blog/gorakhpur-retail-ecommerce-guide"
-                className="text-xs font-bold text-neutral-900 bg-white border border-neutral-300 hover:border-neutral-900 px-4 py-3 rounded-lg transition min-h-[48px] inline-flex items-center gap-1.5 shadow-sm active:scale-95"
+                href="/website-designer-in-gorakhpur"
+                className="text-xs font-bold text-neutral-900 bg-white border border-neutral-300 hover:border-neutral-950 px-3.5 py-2.5 rounded-lg transition min-h-[44px] inline-flex items-center gap-1.5"
               >
-                <span>7 Reasons Retailers Need an Online Store</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Website Designer</span>
               </Link>
               <Link
-                href="/blog/school-college-hospital-website-design-gorakhpur"
-                className="text-xs font-bold text-neutral-900 bg-white border border-neutral-300 hover:border-neutral-900 px-4 py-3 rounded-lg transition min-h-[48px] inline-flex items-center gap-1.5 shadow-sm active:scale-95"
+                href="/seo-services-in-gorakhpur"
+                className="text-xs font-bold text-neutral-900 bg-white border border-neutral-300 hover:border-neutral-950 px-3.5 py-2.5 rounded-lg transition min-h-[44px] inline-flex items-center gap-1.5"
               >
-                <span>School &amp; Clinic Website Blueprint</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <Search className="w-3.5 h-3.5" />
+                <span>Local SEO Services</span>
               </Link>
             </div>
           </div>
@@ -876,46 +749,17 @@ export default async function HomePage() {
               Frequently Asked Questions
             </h2>
             <p className="text-base text-neutral-600">
-              Clear, transparent answers about our engineering methodology, pricing, timelines, and guarantees.
+              Clear, transparent answers about our engineering methodology, international payments, timelines, and guarantees.
             </p>
           </div>
 
           <div className="space-y-4">
-            <div className="border border-neutral-200 rounded-lg p-6 bg-white shadow-sm space-y-2">
-              <h3 className="text-base font-bold text-neutral-950">
-                Q: How long does a website development project take with Prism Web Studio?
-              </h3>
-              <p className="text-sm text-neutral-700 leading-relaxed">
-                A: Standard business showcase websites and landing pages are delivered in 5 to 7 working days. Custom e-commerce portals with PhonePe/GPay UPI integration require 10 to 14 days, while complex custom web applications take 2 to 4 weeks with full quality assurance.
-              </p>
-            </div>
-
-            <div className="border border-neutral-200 rounded-lg p-6 bg-white shadow-sm space-y-2">
-              <h3 className="text-base font-bold text-neutral-950">
-                Q: Why should businesses choose custom Next.js development over WordPress or Shopify?
-              </h3>
-              <p className="text-sm text-neutral-700 leading-relaxed">
-                A: Custom Next.js applications eliminate bloated third-party plugins, security vulnerabilities, and sluggish database queries common in traditional CMS platforms. Next.js delivers sub-500ms load speeds, perfect 99+ Core Web Vitals, complete code ownership, and 3x higher conversion rates without monthly plugin licensing fees.
-              </p>
-            </div>
-
-            <div className="border border-neutral-200 rounded-lg p-6 bg-white shadow-sm space-y-2">
-              <h3 className="text-base font-bold text-neutral-950">
-                Q: Does Prism Web Studio offer WhatsApp alerts and AI automation for businesses?
-              </h3>
-              <p className="text-sm text-neutral-700 leading-relaxed">
-                A: Yes! We integrate automated WhatsApp lead notifications, 24/7 AI customer inquiry bots, automated CRM customer follow-ups, and instant quotation calculators that save hours of manual operational time.
-              </p>
-            </div>
-
-            <div className="border border-neutral-200 rounded-lg p-6 bg-white shadow-sm space-y-2">
-              <h3 className="text-base font-bold text-neutral-950">
-                Q: Who owns the intellectual property and source code of the project?
-              </h3>
-              <p className="text-sm text-neutral-700 leading-relaxed">
-                A: You own 100% of the customized frontend source code, visual designs, database schemas, and creative assets upon full milestone payment. We provide complete GitHub repository transfer with zero vendor lock-in.
-              </p>
-            </div>
+            {homeFaqs.map((faq) => (
+              <div key={faq.question} className="border border-neutral-200 rounded-lg p-6 bg-white shadow-sm space-y-2">
+                <h3 className="text-base font-bold text-neutral-950">Q: {faq.question}</h3>
+                <p className="text-sm text-neutral-700 leading-relaxed">A: {faq.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -927,7 +771,7 @@ export default async function HomePage() {
             Ready to Engineer Your High-Performance Digital Empire?
           </h2>
           <p className="text-neutral-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-            Stop losing customers to slow, bloated websites. Partner with Prism Web Studio to build modern, conversion-driven web infrastructure designed for measurable growth.
+            Stop losing customers to slow, bloated websites. Partner with {siteConfig.name} to build modern, conversion-driven web infrastructure designed for measurable global growth.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
@@ -937,7 +781,7 @@ export default async function HomePage() {
               Start Your Project Today
             </Link>
             <a
-              href="https://wa.me/918601825502?text=Hello%20Prism%20Web%20Studio,%20I%20am%20interested%20in%20a%20consultation"
+              href={whatsappUrl('Hello Prism Web Studio, I am interested in a consultation')}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-4 bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-700 active:scale-95 font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-2 min-h-[48px]"

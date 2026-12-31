@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { getBlogs, getProjects } from '@/features/content/actions/content';
+import { siteConfig } from '@/lib/site-config';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://prismwebstudio.in';
+  const baseUrl = siteConfig.url;
   
   // Fetch dynamic blog posts
   let blogRoutes: MetadataRoute.Sitemap = [];
@@ -34,6 +35,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${baseUrl}/nextjs-development-agency`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/ai-automation-agency`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/web-development-company-dubai-uae`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/web-development-company-in-gorakhpur`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/website-designer-in-gorakhpur`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/seo-services-in-gorakhpur`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.95 },

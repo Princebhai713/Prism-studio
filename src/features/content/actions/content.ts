@@ -795,6 +795,78 @@ export async function deleteFaq(id: number) {
 
 const DEFAULT_PROJECTS = [
   {
+    id: 8,
+    title: 'Avadon UAE',
+    slug: 'avadon-uae',
+    category: 'Corporate & Luxury',
+    description: 'Clean corporate presence tailored for Middle Eastern business standards, emphasizing brand trust, international business relations, and portfolio presentation.',
+    result: 'International Corporate Presence in Dubai, UAE',
+    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857266/prism-portfolio-live-screenshots/avadon-uae.png',
+    live_url: 'https://avadon.ae/',
+    tech_stack: ['Next.js', 'Dubai UAE Local', 'Corporate UI', 'Tailwind CSS'],
+    is_concept: false
+  },
+  {
+    id: 7,
+    title: 'Sygnus Electrik',
+    slug: 'sygnus-electrik',
+    category: 'Clean Energy',
+    description: 'Clean EV hardware and sustainable electrical solutions landing page showcasing power technologies, fleet readiness, and commercial dealership queries.',
+    result: '200% Increase in Commercial Dealership Queries',
+    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857247/prism-portfolio-live-screenshots/sygnus-electrik.png',
+    live_url: 'https://sygnuselectrik.com/',
+    tech_stack: ['Next.js', 'Green Tech UI', 'Vercel Edge', 'Tailwind CSS'],
+    is_concept: false
+  },
+  {
+    id: 9,
+    title: 'Janayush Health Services',
+    slug: 'janayush-health-services',
+    category: 'Healthcare',
+    description: 'Patient-focused healthcare service website structured for simple appointment bookings, institutional credibility, and immediate medical inquiry channels.',
+    result: 'Seamless Patient Appointments & Medical Inquiries',
+    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857304/prism-portfolio-live-screenshots/janayush-health-services.png',
+    live_url: 'https://janayushhealthservices.com/',
+    tech_stack: ['Next.js', 'Healthcare UX', 'Appointment Engine'],
+    is_concept: false
+  },
+  {
+    id: 10,
+    title: 'Apex Institute',
+    slug: 'apex-institute',
+    category: 'Education',
+    description: 'Focused institute website designed to present academic programs, student resources, and a clear path for prospective learners to connect.',
+    result: 'Increased Admissions & Student Inquiries',
+    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857309/prism-portfolio-live-screenshots/apex-institute.png',
+    live_url: 'https://apex-institute.vercel.app/',
+    tech_stack: ['Next.js', 'EdTech UI', 'Vercel', 'Tailwind CSS'],
+    is_concept: false
+  },
+  {
+    id: 11,
+    title: 'Edvibe',
+    slug: 'edvibe',
+    category: 'Education',
+    description: 'Contemporary education platform experience built to make learning content, course discovery, and student engagement feel simple and accessible.',
+    result: 'High Student Engagement & Course Discovery',
+    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857315/prism-portfolio-live-screenshots/edvibe.png',
+    live_url: 'https://edvibe.vercel.app/',
+    tech_stack: ['Next.js', 'LMS Portal', 'React', 'Vercel'],
+    is_concept: false
+  },
+  {
+    id: 6,
+    title: 'Umid Commerce Showcase',
+    slug: 'umid-commerce-showcase',
+    category: 'E-Commerce',
+    description: 'High-speed modern commerce application prototype built for seamless catalog browsing, rapid cart state updates, and frictionless checkout flow.',
+    result: 'Sub-second load times & frictionless checkout',
+    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857236/prism-portfolio-live-screenshots/umid-commerce-showcase.png',
+    live_url: 'https://umid-commerce-showcase.vercel.app/',
+    tech_stack: ['Next.js', 'Vercel', 'Tailwind CSS', 'React'],
+    is_concept: false
+  },
+  {
     id: 1,
     title: 'Aurélia Studio - Editorial Minimalist Luxury',
     slug: 'aurelia-studio-luxury',
@@ -853,78 +925,6 @@ const DEFAULT_PROJECTS = [
     live_url: 'https://heritage-co.pb6620113.workers.dev/',
     tech_stack: ['Next.js', 'Royal Classic UI', 'Tailwind CSS'],
     is_concept: true
-  },
-  {
-    id: 6,
-    title: 'Umid Commerce Showcase',
-    slug: 'umid-commerce-showcase',
-    category: 'E-Commerce',
-    description: 'High-speed modern commerce application prototype built for seamless catalog browsing, rapid cart state updates, and frictionless checkout flow.',
-    result: 'Sub-second load times & frictionless checkout',
-    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857236/prism-portfolio-live-screenshots/umid-commerce-showcase.png',
-    live_url: 'https://umid-commerce-showcase.vercel.app/',
-    tech_stack: ['Next.js', 'Vercel', 'Tailwind CSS', 'React'],
-    is_concept: false
-  },
-  {
-    id: 7,
-    title: 'Sygnus Electrik',
-    slug: 'sygnus-electrik',
-    category: 'Clean Energy',
-    description: 'Clean EV hardware and sustainable electrical solutions landing page showcasing power technologies, fleet readiness, and commercial dealership queries.',
-    result: '200% Increase in Commercial Dealership Queries',
-    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857247/prism-portfolio-live-screenshots/sygnus-electrik.png',
-    live_url: 'https://sygnuselectrik.com/',
-    tech_stack: ['Next.js', 'Green Tech UI', 'Vercel Edge', 'Tailwind CSS'],
-    is_concept: false
-  },
-  {
-    id: 8,
-    title: 'Avadon UAE',
-    slug: 'avadon-uae',
-    category: 'Corporate & Luxury',
-    description: 'Clean corporate presence tailored for Middle Eastern business standards, emphasizing brand trust, international business relations, and portfolio presentation.',
-    result: 'International Corporate Presence in Dubai, UAE',
-    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857266/prism-portfolio-live-screenshots/avadon-uae.png',
-    live_url: 'https://avadon.ae/',
-    tech_stack: ['Next.js', 'Dubai UAE Local', 'Corporate UI', 'Tailwind CSS'],
-    is_concept: false
-  },
-  {
-    id: 9,
-    title: 'Janayush Health Services',
-    slug: 'janayush-health-services',
-    category: 'Healthcare',
-    description: 'Patient-focused healthcare service website structured for simple appointment bookings, institutional credibility, and immediate medical inquiry channels.',
-    result: 'Seamless Patient Appointments & Medical Inquiries',
-    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857304/prism-portfolio-live-screenshots/janayush-health-services.png',
-    live_url: 'https://janayushhealthservices.com/',
-    tech_stack: ['Next.js', 'Healthcare UX', 'Appointment Engine'],
-    is_concept: false
-  },
-  {
-    id: 10,
-    title: 'Apex Institute',
-    slug: 'apex-institute',
-    category: 'Education',
-    description: 'Focused institute website designed to present academic programs, student resources, and a clear path for prospective learners to connect.',
-    result: 'Increased Admissions & Student Inquiries',
-    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857309/prism-portfolio-live-screenshots/apex-institute.png',
-    live_url: 'https://apex-institute.vercel.app/',
-    tech_stack: ['Next.js', 'EdTech UI', 'Vercel', 'Tailwind CSS'],
-    is_concept: false
-  },
-  {
-    id: 11,
-    title: 'Edvibe',
-    slug: 'edvibe',
-    category: 'Education',
-    description: 'Contemporary education platform experience built to make learning content, course discovery, and student engagement feel simple and accessible.',
-    result: 'High Student Engagement & Course Discovery',
-    image_url: 'https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857315/prism-portfolio-live-screenshots/edvibe.png',
-    live_url: 'https://edvibe.vercel.app/',
-    tech_stack: ['Next.js', 'LMS Portal', 'React', 'Vercel'],
-    is_concept: false
   }
 ];
 

@@ -17,13 +17,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { siteConfig, whatsappUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About Us - Premier Web Engineering Agency in Gorakhpur",
+  title: "About Us | India & Global Next.js, SaaS & AI Engineering Studio",
   description:
-    "Learn about Prism Web Studio, founded by Prince Yadav. Based in Gorakhpur (Civil Lines) & Kushinagar, we build sub-second Next.js websites, custom eCommerce portals, and software for local businesses.",
+    "Learn about Prism Web Studio, founded by Prince Yadav. Headquartered in Gorakhpur, India, we engineer sub-second Next.js websites, multi-tenant SaaS platforms, and AI automation systems for clients across India, UAE, US & UK.",
   alternates: {
-    canonical: "https://prismwebstudio.in/about",
+    canonical: `${siteConfig.url}/about`,
   },
 };
 
@@ -31,29 +32,29 @@ export default function AboutPage() {
   const aboutSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: "About Prism Web Studio",
+    name: `About ${siteConfig.name}`,
     description:
-      "Premier website development and software engineering studio founded in Gorakhpur, Uttar Pradesh.",
+      "Custom Next.js, SaaS, and AI automation engineering studio headquartered in Gorakhpur, India, serving clients across India, UAE, US, and UK.",
     mainEntity: {
-      "@type": "ProfessionalService",
-      name: "Prism Web Studio",
+      "@type": ["Organization", "ProfessionalService"],
+      name: siteConfig.name,
       founder: {
         "@type": "Person",
-        name: "Prince Yadav",
-        jobTitle: "Founder & Lead Systems Architect",
-        url: "https://prismwebstudio.in/about",
+        name: siteConfig.founder.name,
+        jobTitle: siteConfig.founder.jobTitle,
+        url: siteConfig.founder.url,
       },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Civil Lines / Golghar Corridor",
-        addressLocality: "Gorakhpur",
-        addressRegion: "Uttar Pradesh",
-        postalCode: "273001",
-        addressCountry: "IN",
+        streetAddress: siteConfig.hq.streetAddress,
+        addressLocality: siteConfig.hq.addressLocality,
+        addressRegion: siteConfig.hq.addressRegion,
+        postalCode: siteConfig.hq.postalCode,
+        addressCountry: siteConfig.hq.addressCountry,
       },
-      telephone: "+918601825502",
-      email: "business@mintx.online",
-      url: "https://prismwebstudio.in",
+      telephone: siteConfig.phone.e164,
+      email: siteConfig.emails.business,
+      url: siteConfig.url,
     },
   };
 
@@ -69,18 +70,18 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto px-6 text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-300 text-neutral-800 text-xs font-semibold">
             <MapPin className="w-3.5 h-3.5 text-neutral-950" />
-            <span>Gorakhpur HQ (Civil Lines) &amp; Kushinagar Engineering Lab</span>
+            <span>Headquartered in {siteConfig.hq.short} · Serving India, UAE, US &amp; UK</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-neutral-950 tracking-tight leading-[1.15]">
             Engineering Modern Digital Products for <br />
             <span className="underline decoration-neutral-400 underline-offset-8">
-              Gorakhpur &amp; Purvanchal
+              India &amp; Global Markets
             </span>
           </h1>
 
           <p className="text-lg md:text-xl text-neutral-600 leading-relaxed max-w-3xl mx-auto">
-            We started Prism Web Studio with a single uncompromising mission: To give businesses in eastern Uttar Pradesh access to the exact same high-speed, custom web engineering used by top tech companies in Bangalore and Silicon Valley.
+            Prism Web Studio is an engineering-first digital studio headquartered in Gorakhpur, India. We build sub-second Next.js applications, multi-tenant SaaS platforms, and autonomous AI automation systems for ambitious teams across India, the UAE, the United States, and the United Kingdom.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
@@ -92,11 +93,11 @@ export default function AboutPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="tel:+918601825502"
+              href={`tel:${siteConfig.phone.e164}`}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg border border-neutral-300 text-neutral-900 font-bold text-sm bg-white hover:border-neutral-950 transition"
             >
               <Phone className="w-4 h-4 text-neutral-950" />
-              <span>Call: +91 86018 25502</span>
+              <span>Call: {siteConfig.phone.display}</span>
             </a>
           </div>
         </div>
@@ -110,20 +111,20 @@ export default function AboutPage() {
               Founder &amp; Engineering Story
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-neutral-950 tracking-tight">
-              Why We Rejected the "Template Agency" Culture in Eastern UP
+              Why We Rejected the &quot;Template Agency&quot; Model
             </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-8 space-y-6 text-neutral-700 text-base leading-relaxed">
               <p>
-                In 2023, while interacting with dozens of established business owners across <strong>Golghar, Medical College Road, Civil Lines, and GIDA Industrial Area</strong>, we noticed a deeply frustrating trend:
+                In 2023, while advising founders and established business owners across <strong>India and international markets</strong>, we noticed a deeply frustrating trend:
               </p>
               <blockquote className="p-6 bg-neutral-50 rounded-lg border-l-4 border-neutral-950 text-neutral-900 font-medium italic">
-                "Retailers, doctors, and school directors were paying ₹25,000 to ₹50,000 to local agencies, only to receive slow, pirated WordPress themes that took 6 to 8 seconds to load on mobile phones. When customers tried to open their website on mobile, the site crashed or gave security warnings. A year later, the agency demanded ₹15,000 extra just to keep the site online."
+                &quot;Growth-stage businesses were paying ₹25,000 to ₹50,000 — or thousands of dollars abroad — to agencies that delivered slow, bloated WordPress themes taking 6 to 8 seconds to load on mobile. When traffic scaled or custom workflows were needed, the site broke down completely.&quot;
               </blockquote>
               <p>
-                Most local agencies operate as middlemen—they buy a generic \$15 template from overseas marketplaces, install 35 bloated plugins, and hand over a slow, insecure website. The moment a client asks for a custom feature—like WhatsApp order routing, patient token booking, or multi-branch inventory—the template breaks down completely.
+                Most agencies operate as middlemen—they buy a generic $15 template from overseas marketplaces, install 35 bloated plugins, and hand over a slow, insecure website. The moment a client asks for a custom feature—like WhatsApp AI automation, multi-tenant SaaS billing, or real-time dashboards—the template breaks down completely.
               </p>
               <p>
                 <strong>We founded Prism Web Studio to change this permanently.</strong>
@@ -149,7 +150,7 @@ export default function AboutPage() {
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-white shrink-0 mt-0.5" />
-                  <span>Gorakhpur Native with Purvanchal Market Commitment</span>
+                  <span>India-HQ Studio Delivering to Global Teams</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-white shrink-0 mt-0.5" />
@@ -220,9 +221,9 @@ export default function AboutPage() {
               <div className="w-12 h-12 rounded-lg bg-neutral-950 text-white flex items-center justify-center font-bold">
                 <Users className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-neutral-950">Local Face-to-Face Support</h3>
+              <h3 className="text-xl font-bold text-neutral-950">Direct Engineer Access</h3>
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                No tickets that disappear into void. You have direct phone and WhatsApp access to our technical leads in Gorakhpur and Kushinagar, with in-person meeting options.
+                No tickets that disappear into a void. You have direct phone, video, and WhatsApp access to our senior engineering team from our Gorakhpur HQ across IST, GST, GMT, and EST overlap hours.
               </p>
             </div>
           </div>
@@ -234,53 +235,53 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-neutral-600 bg-neutral-100 px-3 py-1 rounded-full border border-neutral-200">
-              Physical Presence
+              Headquarters &amp; Reach
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-neutral-950 tracking-tight">
-              Where to Find Us in Gorakhpur &amp; Purvanchal
+              One Headquarters. Global Delivery.
             </h2>
             <p className="text-base text-neutral-600">
-              We welcome face-to-face meetings, technical whiteboard sessions, and requirement reviews.
+              Operating from a single engineering headquarters in Gorakhpur, India, with seamless remote delivery across four continents.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-8 rounded-lg bg-neutral-50 border border-neutral-200 space-y-4 hover:border-neutral-950 transition-all">
               <span className="text-xs font-bold text-neutral-900 uppercase tracking-widest block">
-                Primary Studio Corridor
+                Global Headquarters
               </span>
-              <h3 className="text-2xl font-bold text-neutral-950">Gorakhpur Studio HQ</h3>
+              <h3 className="text-2xl font-bold text-neutral-950">Gorakhpur, India HQ</h3>
               <p className="text-sm text-neutral-600 leading-relaxed">
-                Civil Lines / Golghar Commercial Hub, Gorakhpur, Uttar Pradesh 273001, India.
+                {siteConfig.hq.formatted}.
               </p>
               <div className="pt-2 text-xs text-neutral-500 font-medium">
-                Ideal for: Retailers, clinics, hospitals, coaching centers, and legal firms.
+                Core hub for architecture, Next.js engineering, and in-person client workshops.
               </div>
             </div>
 
             <div className="p-8 rounded-lg bg-neutral-50 border border-neutral-200 space-y-4 hover:border-neutral-950 transition-all">
               <span className="text-xs font-bold text-neutral-900 uppercase tracking-widest block">
-                Engineering Lab
+                Core Capabilities
               </span>
-              <h3 className="text-2xl font-bold text-neutral-950">Purvanchal Tech Lab</h3>
+              <h3 className="text-2xl font-bold text-neutral-950">Full-Stack &amp; AI Systems</h3>
               <p className="text-sm text-neutral-600 leading-relaxed">
-                Kushinagar Corridor, Uttar Pradesh, India.
+                Custom Next.js 15 platforms, multi-tenant SaaS products, WhatsApp AI automation, and technical SEO &amp; GEO architecture.
               </p>
               <div className="pt-2 text-xs text-neutral-500 font-medium">
-                Focus: Core Next.js engineering, AI WhatsApp bot workflows, and system architecture.
+                Payments: {siteConfig.payments.india} · {siteConfig.payments.global}.
               </div>
             </div>
 
             <div className="p-8 rounded-lg bg-neutral-50 border border-neutral-200 space-y-4 hover:border-neutral-950 transition-all">
               <span className="text-xs font-bold text-neutral-900 uppercase tracking-widest block">
-                Regional Service Reach
+                Active Service Regions
               </span>
-              <h3 className="text-2xl font-bold text-neutral-950">Purvanchal &amp; Pan-India</h3>
+              <h3 className="text-2xl font-bold text-neutral-950">India, UAE, US &amp; UK</h3>
               <p className="text-sm text-neutral-600 leading-relaxed">
-                Active deployments across Gorakhpur, Deoria, Basti, Maharajganj, Kushinagar, Lucknow, and enterprise clients in Dubai, UAE.
+                Active deployments across India (including Delhi NCR, Mumbai, Bangalore &amp; Gorakhpur), Dubai &amp; Abu Dhabi (UAE), the United States, and the United Kingdom.
               </p>
               <div className="pt-2 text-xs text-neutral-500 font-medium">
-                Communication: Bilingual Hindi + English discovery calls and technical proposals.
+                Contact: {siteConfig.emails.business} · {siteConfig.phone.display}
               </div>
             </div>
           </div>
@@ -336,7 +337,7 @@ export default function AboutPage() {
               Get Free Project Estimate
             </Link>
             <a
-              href="https://wa.me/918601825502?text=Hello%20Prince,%20I%20want%20to%20discuss%20a%20project%20with%20Prism%20Web%20Studio"
+              href={whatsappUrl("Hello Prince, I want to discuss a project with Prism Web Studio")}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-4 bg-white border border-neutral-300 hover:border-neutral-950 text-neutral-900 font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-2"

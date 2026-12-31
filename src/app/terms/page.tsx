@@ -1,6 +1,7 @@
 "use client";
 
 import { Scale } from 'lucide-react';
+import { siteConfig } from '@/lib/site-config';
 
 export default function TermsAndConditionsPage() {
   return (
@@ -91,8 +92,8 @@ export default function TermsAndConditionsPage() {
             </h2>
             <div className="space-y-6 text-lg">
               <p>We are committed to maintaining open and professional lines of communication with all our clients. If you have any questions regarding these Terms and Conditions, or if you need to serve our agency with an official legal notice or document, you must direct your correspondence to our official support and legal channel.</p>
-              <p>For all matters concerning terms, agreements, billing disputes, or legal notifications, please email our team at <b>support@mintx.online</b>. We treat these communications with the utmost seriousness, and our administrative or legal team is committed to providing a thorough response within 48 business hours.</p>
-              <p>For day-to-day project communication, technical support requests, bug reports, or general assistance, please utilize our dedicated help desk at <b>help@mintx.online</b>. Please note that critical project approvals or changes to the Scope of Work communicated via phone calls or instant messaging are not considered legally binding until they are formally confirmed via email.</p>
+              <p>For all matters concerning terms, agreements, billing disputes, or legal notifications, please email our team at <b>{siteConfig.emails.business}</b>. We treat these communications with the utmost seriousness, and our administrative or legal team is committed to providing a thorough response within 48 business hours.</p>
+              <p>For day-to-day project communication, technical support requests, bug reports, or general assistance, please utilize our dedicated help desk at <b>{siteConfig.emails.business}</b>. Please note that critical project approvals or changes to the Scope of Work communicated via phone calls or instant messaging are not considered legally binding until they are formally confirmed via email.</p>
               <p>Engaging with Prism Web Studio signifies that you have read, understood, and unreservedly agreed to every point outlined in these Terms and Conditions. We are passionate about engineering digital excellence and look forward to scaling your business within this structured, transparent framework.</p>
             </div>
           </div>

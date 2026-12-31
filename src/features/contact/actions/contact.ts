@@ -3,8 +3,9 @@
 import { sendEmail } from '@/lib/brevo';
 import { query } from '@/lib/db';
 import { incrementPromoUsage } from '@/features/marketing/actions/promo';
+import { siteConfig } from '@/lib/site-config';
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'business@mintx.online';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || siteConfig.emails.business;
 
 function escapeHtml(value: unknown): string {
   return String(value ?? '')
@@ -273,7 +274,7 @@ export async function submitContactForm(formData: any, formType: string) {
   if (!dbSaved && !adminEmailSent) {
     return {
       success: false,
-      error: 'Unable to submit your request right now. Please call or WhatsApp +91 86018 25502.',
+      error: `Unable to submit your request right now. Please call or WhatsApp ${siteConfig.phone.display}.`,
     };
   }
 

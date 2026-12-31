@@ -27,7 +27,7 @@ export default function HeroBentoShowcase() {
             <span className="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
             <span className="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
             <span className="ml-2 text-[11px] font-mono font-medium text-neutral-600 truncate max-w-[180px] sm:max-w-none">
-              aura-architects.mintx.online
+              avadon.ae
             </span>
           </div>
 
@@ -42,21 +42,21 @@ export default function HeroBentoShowcase() {
         {/* Live Client Preview Frame */}
         <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-neutral-200/80 bg-neutral-50 mb-4 group/img">
           <Image
-            src="https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857227/prism-portfolio-live-screenshots/aura-architects-dark.png"
-            alt="Aura Architects - Bespoke High-Performance Web Application"
+            src="https://res.cloudinary.com/drmjnzcfv/image/upload/v1790857266/prism-portfolio-live-screenshots/avadon-uae.png"
+            alt="Avadon UAE - Custom Next.js Corporate Platform"
             fill
             className="object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/25 to-transparent flex flex-col justify-end p-4 sm:p-5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-300 bg-white/10 backdrop-blur-md border border-white/20 px-2.5 py-0.5 rounded-full w-fit mb-1.5">
-              Featured Client Result
+              Featured Client Result • Dubai, UAE
             </span>
             <h3 className="text-white font-extrabold text-base sm:text-lg tracking-tight">
-              Aura Architects &amp; Luxury Spaces
+              Avadon UAE &amp; Global Corporate Builds
             </h3>
             <p className="text-neutral-300 text-xs hidden sm:block mt-0.5 font-normal">
-              Fast Next.js website built to showcase premium projects and convert high-value inquiries.
+              Production Next.js web platforms engineered for international clients including avadon.ae and sygnuselectrik.com.
             </p>
           </div>
         </div>

@@ -22,6 +22,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { siteConfig, whatsappUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Best Web Development Company in Gorakhpur",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     "Website Banwane Ki Company Gorakhpur",
   ],
   alternates: {
-    canonical: "https://prismwebstudio.in/web-development-company-in-gorakhpur",
+    canonical: `${siteConfig.url}/web-development-company-in-gorakhpur`,
   },
 };
 
@@ -45,24 +46,24 @@ export default function WebDevelopmentCompanyGorakhpur() {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Prism Web Studio - Web Development Company in Gorakhpur",
+    name: `${siteConfig.name} - Web Development Company in Gorakhpur`,
     description:
       "Premier custom website and web application development agency serving Gorakhpur, Golghar, Civil Lines, and Purvanchal.",
-    url: "https://prismwebstudio.in/web-development-company-in-gorakhpur",
-    telephone: "+918601825502",
-    email: "business@mintx.online",
+    url: `${siteConfig.url}/web-development-company-in-gorakhpur`,
+    telephone: siteConfig.phone.e164,
+    email: siteConfig.emails.business,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Civil Lines & Medical College Road Corridor",
-      addressLocality: "Gorakhpur",
-      addressRegion: "Uttar Pradesh",
-      postalCode: "273001",
-      addressCountry: "IN",
+      streetAddress: siteConfig.hq.streetAddress,
+      addressLocality: siteConfig.hq.addressLocality,
+      addressRegion: siteConfig.hq.addressRegion,
+      postalCode: siteConfig.hq.postalCode,
+      addressCountry: siteConfig.hq.addressCountry,
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 26.7606,
-      longitude: 83.3732,
+      latitude: Number(siteConfig.hq.latitude),
+      longitude: Number(siteConfig.hq.longitude),
     },
     areaServed: [
       "Gorakhpur",
@@ -164,11 +165,11 @@ export default function WebDevelopmentCompanyGorakhpur() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <a
-                href="tel:+918601825502"
+                href={`tel:${siteConfig.phone.e164}`}
                 className="w-full sm:w-auto px-8 py-4 bg-white border border-neutral-300 hover:border-neutral-950 text-neutral-900 font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-2"
               >
                 <Phone className="w-4 h-4 text-neutral-950" />
-                <span>Call: +91 86018 25502</span>
+                <span>Call: {siteConfig.phone.display}</span>
               </a>
             </div>
 
@@ -527,7 +528,7 @@ export default function WebDevelopmentCompanyGorakhpur() {
                 Kya hum offline aapse mil sakte hain?
               </h3>
               <p className="text-neutral-600 text-sm leading-relaxed">
-                Bilkul! Hum Gorakhpur (Golghar, Civil Lines) aur Kushinagar me available hain. Aap hume +91 86018 25502 par call karke in-person meeting schedule kar sakte hain.
+                Bilkul! Hamara HQ {siteConfig.hq.formatted} par hai. Aap hume {siteConfig.phone.display} par call karke in-person meeting schedule kar sakte hain.
               </p>
             </div>
           </div>
@@ -551,7 +552,7 @@ export default function WebDevelopmentCompanyGorakhpur() {
               Start Your Project Today
             </Link>
             <a
-              href="https://wa.me/918601825502?text=Hello%20Prism%20Web%20Studio,%20I%20want%20to%20build%20a%20website%20in%20Gorakhpur"
+              href={whatsappUrl("Hello Prism Web Studio, I want to build a website in Gorakhpur")}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-4 bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-white font-bold rounded-lg shadow-lg transition flex items-center justify-center gap-2"

@@ -2,10 +2,16 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2, ArrowRight, Phone, MapPin } from "lucide-react";
+import { Loader2, ArrowRight, Phone, Mail, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { submitContactForm } from "@/features/contact/actions/contact";
 import { validatePromoCode } from "@/features/marketing/actions/promo";
+import {
+  LOCALIZATION_DATA,
+  LOCALIZATION_LIST,
+  getLocalization,
+} from "@/lib/localization";
+import { siteConfig, whatsappUrl } from "@/lib/site-config";
 
 function mapServiceToProjectType(service: string): string {
   const lower = service.toLowerCase();
@@ -16,7 +22,14 @@ function mapServiceToProjectType(service: string): string {
   if (lower.includes("seo") || lower.includes("gmb") || lower.includes("maps")) {
     return "Local SEO & Google Maps";
   }
-  if (lower.includes("saas") || lower.includes("cloud") || lower.includes("portal") || lower.includes("erp")) {
+  if (
+    lower.includes("saas") ||
+    lower.includes("cloud") ||
+    lower.includes("portal") ||
+    lower.includes("erp") ||
+    lower.includes("next.js") ||
+    lower.includes("nextjs")
+  ) {
     return "SaaS / Web App";
   }
   if (lower.includes("ai") || lower.includes("automation") || lower.includes("bot")) {
@@ -25,19 +38,56 @@ function mapServiceToProjectType(service: string): string {
   return "Business Website";
 }
 
-function mapPriceToBudgetTier(priceParam: string): string {
+function detectCurrencyFromPrice(priceParam: string): string | null {
+  const upper = priceParam.toUpperCase();
+  if (priceParam.includes("AED") || upper.includes("AED")) return "AE";
+  if (priceParam.includes("£") || upper.includes("GBP")) return "GB";
+  if (priceParam.includes("€") || upper.includes("EUR")) return "EU";
+  if (priceParam.includes("$") || upper.includes("USD")) return "US";
+  if (priceParam.includes("₹") || upper.includes("INR")) return "IN";
+  return null;
+}
+
+function mapPriceToBudgetTier(priceParam: string, countryCode: string): string {
+  const loc = getLocalization(countryCode);
+  const ranges = loc.budgetRanges;
   if (priceParam.toLowerCase().includes("enterprise")) {
-    return "₹1,50,000+ (Enterprise)";
+    return ranges[ranges.length - 1].value;
   }
   const digits = priceParam.replace(/\D/g, "");
   const numericAmount = digits ? parseInt(digits, 10) : NaN;
   if (!Number.isNaN(numericAmount)) {
-    if (numericAmount >= 150000) return "₹1,50,000+ (Enterprise)";
-    if (numericAmount > 50000) return "₹50,000 - ₹1,50,000 (Growth)";
-    if (numericAmount >= 25000) return "₹25,000 - ₹50,000 (Standard)";
-    return "₹7,999 - ₹24,999 (Starter / SEO)";
+    if (countryCode === "IN") {
+      if (numericAmount >= 250000) return ranges[3].value;
+      if (numericAmount >= 75000) return ranges[2].value;
+      if (numericAmount >= 35000) return ranges[1].value;
+      return ranges[0].value;
+    }
+    if (countryCode === "AE") {
+      if (numericAmount >= 75000) return ranges[3].value;
+      if (numericAmount >= 29500) return ranges[2].value;
+      if (numericAmount >= 12800) return ranges[1].value;
+      return ranges[0].value;
+    }
+    if (countryCode === "GB") {
+      if (numericAmount >= 16000) return ranges[3].value;
+      if (numericAmount >= 6500) return ranges[2].value;
+      if (numericAmount >= 2800) return ranges[1].value;
+      return ranges[0].value;
+    }
+    if (countryCode === "EU") {
+      if (numericAmount >= 18500) return ranges[3].value;
+      if (numericAmount >= 7500) return ranges[2].value;
+      if (numericAmount >= 3200) return ranges[1].value;
+      return ranges[0].value;
+    }
+    // USD default
+    if (numericAmount >= 20000) return ranges[3].value;
+    if (numericAmount >= 8000) return ranges[2].value;
+    if (numericAmount >= 3500) return ranges[1].value;
+    return ranges[0].value;
   }
-  return "₹25,000 - ₹50,000 (Standard)";
+  return ranges[1].value;
 }
 
 function ContactFormInner() {
@@ -47,9 +97,11 @@ function ContactFormInner() {
   const [intent, setIntent] = useState("Start Your Project");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [phoneCountryCode, setPhoneCountryCode] = useState("IN");
+  const [currencyCountryCode, setCurrencyCountryCode] = useState("IN");
   const [phone, setPhone] = useState("");
   const [projectType, setProjectType] = useState("Business Website");
-  const [budget, setBudget] = useState("₹25,000 - ₹50,000 (Standard)");
+  const [budget, setBudget] = useState(LOCALIZATION_DATA.IN.budgetRanges[1].value);
   const [description, setDescription] = useState("");
   const [selectedDesign, setSelectedDesign] = useState<string | null>(null);
   const [selectedDesignCategory, setSelectedDesignCategory] = useState<string | null>(null);
@@ -63,6 +115,22 @@ function ContactFormInner() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
+  const phoneLocalization = getLocalization(phoneCountryCode);
+  const budgetLocalization = getLocalization(currencyCountryCode);
+
+  const handlePhoneCountryChange = (newCode: string) => {
+    setPhoneCountryCode(newCode);
+    setCurrencyCountryCode(newCode);
+    const nextLoc = getLocalization(newCode);
+    setBudget(nextLoc.budgetRanges[1].value);
+  };
+
+  const handleCurrencyChange = (newCode: string) => {
+    setCurrencyCountryCode(newCode);
+    const nextLoc = getLocalization(newCode);
+    setBudget(nextLoc.budgetRanges[1].value);
+  };
+
   useEffect(() => {
     const nameParam = searchParams.get("name");
     const phoneParam = searchParams.get("phone");
@@ -72,18 +140,39 @@ function ContactFormInner() {
     const categoryParam = searchParams.get("category");
     const planParam = searchParams.get("plan");
     const priceParam = searchParams.get("price");
+    const countryParam = searchParams.get("country");
+
+    let activeCurrencyCode = "IN";
+    if (countryParam && LOCALIZATION_DATA[countryParam.toUpperCase()]) {
+      const normalized = countryParam.toUpperCase();
+      setPhoneCountryCode(normalized);
+      setCurrencyCountryCode(normalized);
+      activeCurrencyCode = normalized;
+      setBudget(getLocalization(normalized).budgetRanges[1].value);
+    }
 
     if (nameParam) {
       setFullName(nameParam);
     }
 
     if (phoneParam) {
-      let cleanedPhone = phoneParam.trim().replace(/^\+91[\s-]*/, "");
-      const digitsOnly = cleanedPhone.replace(/\D/g, "");
-      if (digitsOnly.length === 12 && digitsOnly.startsWith("91")) {
-        cleanedPhone = digitsOnly.slice(2);
+      const trimmed = phoneParam.trim();
+      const matchedLoc = LOCALIZATION_LIST.find((loc) => trimmed.startsWith(loc.phoneCode));
+      if (matchedLoc) {
+        setPhoneCountryCode(matchedLoc.code);
+        if (!countryParam) {
+          setCurrencyCountryCode(matchedLoc.code);
+          activeCurrencyCode = matchedLoc.code;
+        }
+        setPhone(trimmed.slice(matchedLoc.phoneCode.length).replace(/^[\s-]+/, ""));
+      } else {
+        let cleanedPhone = trimmed.replace(/^\+91[\s-]*/, "");
+        const digitsOnly = cleanedPhone.replace(/\D/g, "");
+        if (digitsOnly.length === 12 && digitsOnly.startsWith("91")) {
+          cleanedPhone = digitsOnly.slice(2);
+        }
+        setPhone(cleanedPhone);
       }
-      setPhone(cleanedPhone);
     }
 
     if (serviceParam) {
@@ -107,7 +196,12 @@ function ContactFormInner() {
 
     if (priceParam) {
       setSelectedPrice(priceParam);
-      setBudget(mapPriceToBudgetTier(priceParam));
+      const detectedCurrency = detectCurrencyFromPrice(priceParam);
+      if (detectedCurrency) {
+        setCurrencyCountryCode(detectedCurrency);
+        activeCurrencyCode = detectedCurrency;
+      }
+      setBudget(mapPriceToBudgetTier(priceParam, activeCurrencyCode));
     } else if (!planParam) {
       setSelectedPrice(null);
     }
@@ -134,9 +228,16 @@ function ContactFormInner() {
       if (res.success && res.promo) {
         const discountType = String(res.promo.type || "").toLowerCase();
         const isPercentage = discountType.includes("percent") || discountType === "%";
-        const discountLabel = isPercentage
-          ? `${res.promo.value}% discount`
-          : `₹${res.promo.value.toLocaleString("en-IN")} flat discount`;
+        const numericValue = Number(res.promo.value);
+        const safeValue = Number.isFinite(numericValue) ? numericValue : 0;
+        let discountLabel: string;
+        if (isPercentage) {
+          discountLabel = `${safeValue}% discount`;
+        } else if (budgetLocalization.currencyCode === "INR") {
+          discountLabel = `₹${safeValue.toLocaleString("en-IN")} flat discount`;
+        } else {
+          discountLabel = `₹${safeValue.toLocaleString("en-IN")} equivalent credit (converted to ${budgetLocalization.currencyCode} on final invoice)`;
+        }
         setPromoCode(res.promo.code);
         setPromoApplied(true);
         setPromoMessage(`Applied: ${res.promo.code} (${discountLabel} on your project)`);
@@ -161,19 +262,24 @@ function ContactFormInner() {
       return;
     }
 
-    if (phone.replace(/\D/g, "").length < 10) {
-      setErrorMessage("Please enter a valid 10-digit phone number.");
+    const localDigits = phone.replace(/\D/g, "");
+    const fullPhone = `${phoneLocalization.phoneCode} ${phone.trim()}`;
+    const totalDigits = fullPhone.replace(/\D/g, "").length;
+    if (localDigits.length < 7 || totalDigits < 10) {
+      setErrorMessage(
+        `Please enter a valid phone number for ${phoneLocalization.countryName}.`
+      );
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-      const sessionId = typeof window !== 'undefined' ? sessionStorage.getItem('prism_session_id') : null;
-      const visitorId = typeof window !== 'undefined' ? localStorage.getItem('prism_visitor_id') : null;
-      const fingerprint = typeof window !== 'undefined' ? localStorage.getItem('prism_fingerprint') : null;
-      const sessionStart = typeof window !== 'undefined' ? sessionStorage.getItem('prism_session_start') : null;
-      const referrerId = typeof window !== 'undefined' ? localStorage.getItem('prism_referrer_id') : null;
+      const sessionId = typeof window !== "undefined" ? sessionStorage.getItem("prism_session_id") : null;
+      const visitorId = typeof window !== "undefined" ? localStorage.getItem("prism_visitor_id") : null;
+      const fingerprint = typeof window !== "undefined" ? localStorage.getItem("prism_fingerprint") : null;
+      const sessionStart = typeof window !== "undefined" ? sessionStorage.getItem("prism_session_start") : null;
+      const referrerId = typeof window !== "undefined" ? localStorage.getItem("prism_referrer_id") : null;
 
       const packageLabel = selectedPlan
         ? selectedPrice
@@ -188,17 +294,18 @@ function ContactFormInner() {
       const contextLines: string[] = [];
       if (designLabel) contextLines.push(`[Selected Business Design: ${designLabel}]`);
       if (packageLabel) contextLines.push(`[Selected Package: ${packageLabel}]`);
+      contextLines.push(`[Market / Currency: ${phoneLocalization.countryName} / ${budgetLocalization.currencyCode}]`);
 
       const payload = {
         fullName: fullName.trim(),
         email: email.trim(),
-        phone: phone.trim(),
+        phone: fullPhone,
         intent,
         projectType,
         budgetRange:
           selectedPrice && selectedPlan
-            ? `${budget} (Target Plan: ${selectedPlan} @ ${selectedPrice})`
-            : budget,
+            ? `${budget} [${budgetLocalization.currencyCode}] (Target Plan: ${selectedPlan} @ ${selectedPrice})`
+            : `${budget} [${budgetLocalization.currencyCode}]`,
         selectedDesign: selectedDesign || null,
         selectedDesignCategory: selectedDesignCategory || null,
         selectedPackage: packageLabel,
@@ -211,7 +318,7 @@ function ContactFormInner() {
         visitorId,
         fingerprint,
         sessionStart: sessionStart ? parseInt(sessionStart) : Date.now(),
-        referrerId
+        referrerId,
       };
 
       const mappedType =
@@ -248,17 +355,17 @@ function ContactFormInner() {
             Start Your Journey
           </h1>
           <p className="text-base md:text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
-            Choose how you&apos;d like to connect and we&apos;ll guide you with the right solution.
+            Serving startups and enterprises across India, UAE, US, UK &amp; Europe. Choose how you&apos;d like to connect and we&apos;ll send a tailored scope.
           </p>
         </div>
       </section>
 
       {/* DIRECT CONNECT STRIP */}
       <section className="pt-12 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <a
-              href="tel:+918601825502"
+              href={`tel:${siteConfig.phone.e164}`}
               className="group flex items-start gap-3.5 p-4 rounded-lg bg-white border border-neutral-200 hover:border-neutral-950 shadow-sm transition"
             >
               <div className="w-9 h-9 rounded-lg bg-neutral-950 text-white flex items-center justify-center shrink-0">
@@ -269,14 +376,16 @@ function ContactFormInner() {
                   1-Click Call
                 </p>
                 <p className="text-sm font-extrabold text-neutral-950 group-hover:underline">
-                  +91 86018 25502
+                  {siteConfig.phone.display}
                 </p>
                 <p className="text-xs text-neutral-600 mt-0.5">Callback in 15 mins</p>
               </div>
             </a>
 
             <a
-              href="https://wa.me/918601825502?text=Hi%20Prism%20Web%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project%20and%20get%20a%20quotation."
+              href={whatsappUrl(
+                "Hi Prism Web Studio, I would like to discuss a project and get a quotation."
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-start gap-3.5 p-4 rounded-lg bg-white border border-neutral-200 hover:border-neutral-950 shadow-sm transition"
@@ -295,18 +404,38 @@ function ContactFormInner() {
               </div>
             </a>
 
+            <a
+              href={`mailto:${siteConfig.emails.business}`}
+              className="group flex items-start gap-3.5 p-4 rounded-lg bg-white border border-neutral-200 hover:border-neutral-950 shadow-sm transition"
+            >
+              <div className="w-9 h-9 rounded-lg bg-neutral-950 text-white flex items-center justify-center shrink-0">
+                <Mail className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+                  Email Direct
+                </p>
+                <p className="text-xs font-extrabold text-neutral-950 group-hover:underline break-all">
+                  {siteConfig.emails.business}
+                </p>
+                <p className="text-xs text-neutral-600 mt-0.5">Global RFPs &amp; NDAs</p>
+              </div>
+            </a>
+
             <div className="flex items-start gap-3.5 p-4 rounded-lg bg-white border border-neutral-200 shadow-sm">
               <div className="w-9 h-9 rounded-lg bg-neutral-950 text-white flex items-center justify-center shrink-0">
                 <MapPin className="w-4 h-4" />
               </div>
               <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
-                  Gorakhpur Studio HQ
+                  Studio HQ
                 </p>
                 <p className="text-sm font-extrabold text-neutral-950">
-                  Civil Lines / Golghar
+                  {siteConfig.hq.streetAddress}
                 </p>
-                <p className="text-xs text-neutral-600 mt-0.5">Gorakhpur, UP 273001</p>
+                <p className="text-xs text-neutral-600 mt-0.5">
+                  {siteConfig.hq.addressLocality}, UP {siteConfig.hq.postalCode}
+                </p>
               </div>
             </div>
           </div>
@@ -357,7 +486,7 @@ function ContactFormInner() {
                     setSelectedDesignCategory(null);
                     setSelectedPlan(null);
                     setSelectedPrice(null);
-                    router.replace('/contact?type=project');
+                    router.replace("/contact?type=project");
                   }}
                   className="text-xs font-semibold text-neutral-400 hover:text-white underline underline-offset-4 shrink-0 transition"
                 >
@@ -409,7 +538,7 @@ function ContactFormInner() {
                   id="email"
                   type="email"
                   required
-                  placeholder="Enter your email address"
+                  placeholder="you@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full min-w-0 px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950 bg-white"
@@ -419,17 +548,26 @@ function ContactFormInner() {
 
             <div className="space-y-2 min-w-0">
               <label htmlFor="phone" className="text-xs font-bold uppercase tracking-wider text-neutral-700">
-                Phone Number*
+                Phone / WhatsApp Number*
               </label>
               <div className="flex gap-2 min-w-0">
-                <span className="inline-flex items-center px-3 sm:px-4 py-3 rounded-lg border border-neutral-300 bg-neutral-100 text-sm font-bold text-neutral-800 shrink-0">
-                  +91 <span className="hidden sm:inline ml-1">(India)</span>
-                </span>
+                <select
+                  aria-label="Country dial code"
+                  value={phoneCountryCode}
+                  onChange={(e) => handlePhoneCountryChange(e.target.value)}
+                  className="px-2.5 sm:px-3 py-3 rounded-lg border border-neutral-300 bg-neutral-100 text-xs sm:text-sm font-bold text-neutral-900 shrink-0 focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950"
+                >
+                  {LOCALIZATION_LIST.map((loc) => (
+                    <option key={loc.code} value={loc.code}>
+                      {loc.phoneCode} {loc.shortLabel}
+                    </option>
+                  ))}
+                </select>
                 <input
                   id="phone"
                   type="tel"
                   required
-                  placeholder="86018 25502"
+                  placeholder={phoneLocalization.phonePlaceholder}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className="flex-1 w-full min-w-0 px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950 bg-white"
@@ -459,27 +597,34 @@ function ContactFormInner() {
                   </select>
                 </div>
                 <div className="space-y-2 min-w-0">
-                  <label htmlFor="budget" className="text-xs font-bold uppercase tracking-wider text-neutral-700">
-                    Budget Range*
-                  </label>
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="budget" className="text-xs font-bold uppercase tracking-wider text-neutral-700">
+                      Budget Range*
+                    </label>
+                    <select
+                      aria-label="Budget currency"
+                      value={currencyCountryCode}
+                      onChange={(e) => handleCurrencyChange(e.target.value)}
+                      className="text-[11px] font-bold uppercase tracking-wider text-neutral-800 bg-white border border-neutral-300 rounded px-1.5 py-0.5 focus:outline-none focus:border-neutral-950"
+                    >
+                      {LOCALIZATION_LIST.map((loc) => (
+                        <option key={loc.code} value={loc.code}>
+                          {loc.currencyCode}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                   <select
                     id="budget"
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
                     className="w-full min-w-0 px-3 sm:px-4 py-2.5 text-xs font-semibold border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950 bg-white"
                   >
-                    <option value="₹7,999 - ₹24,999 (Starter / SEO)">
-                      ₹7,999 - ₹24,999 (Starter / SEO)
-                    </option>
-                    <option value="₹25,000 - ₹50,000 (Standard)">
-                      ₹25,000 - ₹50,000 (Standard)
-                    </option>
-                    <option value="₹50,000 - ₹1,50,000 (Growth)">
-                      ₹50,000 - ₹1,50,000 (Growth)
-                    </option>
-                    <option value="₹1,50,000+ (Enterprise)">
-                      ₹1,50,000+ (Enterprise)
-                    </option>
+                    {budgetLocalization.budgetRanges.map((tier) => (
+                      <option key={tier.value} value={tier.value}>
+                        {tier.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -494,7 +639,7 @@ function ContactFormInner() {
                 id="description"
                 rows={4}
                 required
-                placeholder="Tell us more about your requirements or questions..."
+                placeholder="Tell us about your goals, timeline, and any reference websites..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950 bg-white"
@@ -591,6 +736,10 @@ function ContactFormInner() {
                 </>
               )}
             </button>
+
+            <p className="text-center text-xs text-neutral-500">
+              Global invoicing via {siteConfig.payments.global}. Domestic payments via {siteConfig.payments.india}.
+            </p>
           </form>
         </div>
       </section>
@@ -600,7 +749,25 @@ function ContactFormInner() {
 
 export default function ContactPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-neutral-500">Loading form...</div>}>
+    <Suspense
+      fallback={
+        <div
+          aria-busy="true"
+          aria-hidden="true"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-8 animate-pulse"
+        >
+          <div className="space-y-4 max-w-2xl">
+            <div className="h-4 w-32 bg-neutral-200 rounded" />
+            <div className="h-10 w-3/4 bg-neutral-200 rounded-lg" />
+            <div className="h-4 w-full bg-neutral-100 rounded" />
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-5 h-80 bg-neutral-100 border border-neutral-200 rounded-lg" />
+            <div className="lg:col-span-7 h-96 bg-neutral-100 border border-neutral-200 rounded-lg" />
+          </div>
+        </div>
+      }
+    >
       <ContactFormInner />
     </Suspense>
   );

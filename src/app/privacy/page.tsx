@@ -1,6 +1,7 @@
 "use client";
 
 import { ShieldCheck } from 'lucide-react';
+import { siteConfig } from '@/lib/site-config';
 
 export default function PrivacyPolicyPage() {
   return (
@@ -103,8 +104,8 @@ export default function PrivacyPolicyPage() {
             </h2>
             <div className="space-y-6 text-lg">
               <p>We have established a dedicated Data Protection Team to handle all inquiries, concerns, and formal requests regarding this Privacy Policy and your personal data. If you wish to exercise your GDPR/CCPA rights, or if you simply need clarification on how a specific data point is being used, you can reach out directly to our specialized security personnel.</p>
-              <p>For all privacy-related communications, please send a detailed email to our official privacy channel: <b>help@mintx.online</b>. We treat every email sent to this address with the highest priority. Our Data Protection Officer monitors this inbox constantly and is committed to providing a comprehensive, human-written response to your concerns within 24 to 48 hours.</p>
-              <p>If your inquiry is not related to privacy, but rather involves general business questions, project proposals, or partnership opportunities, we ask that you direct your emails to our primary business channel: <b>business@mintx.online</b>. Separating these communication streams allows our agency to operate efficiently and ensures that your request is routed to the correct department immediately.</p>
+              <p>For all privacy-related communications, please send a detailed email to our official privacy channel: <b>{siteConfig.emails.privacy}</b>. We treat every email sent to this address with the highest priority. Our Data Protection Officer monitors this inbox constantly and is committed to providing a comprehensive, human-written response to your concerns within 24 to 48 hours.</p>
+              <p>If your inquiry is not related to privacy, but rather involves general business questions, project proposals, or partnership opportunities, we ask that you direct your emails to our primary business channel: <b>{siteConfig.emails.business}</b>. Separating these communication streams allows our agency to operate efficiently and ensures that your request is routed to the correct department immediately.</p>
               <p>We thank you for taking the time to read and understand our Privacy Policy. Choosing Prism Web Studio means choosing an agency that values your digital security as much as your business growth. We look forward to building a transparent, secure, and highly successful digital partnership with you.</p>
             </div>
           </div>

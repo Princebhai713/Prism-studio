@@ -6,12 +6,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/exclude-me/', '/system-node-access/', '/api/'],
+        disallow: ['/exclude-me/', '/system-node-access/', '/api/', '/docs/', '/admin/'],
       },
       {
         userAgent: ['Googlebot', 'Bingbot', 'Applebot', 'DuckDuckBot'],
         allow: '/',
-        disallow: ['/exclude-me/', '/system-node-access/'],
+        disallow: ['/exclude-me/', '/system-node-access/', '/docs/', '/admin/'],
       },
       {
         userAgent: ['GPTBot', 'ClaudeBot', 'PerplexityBot'],

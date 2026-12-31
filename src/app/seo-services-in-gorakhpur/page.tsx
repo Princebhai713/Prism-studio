@@ -16,6 +16,7 @@ import {
   Award,
   Sparkles,
 } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Best SEO Services in Gorakhpur | #1 Local SEO Agency",
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     "Google Map Ranking Gorakhpur",
   ],
   alternates: {
-    canonical: "https://prismwebstudio.in/seo-services-in-gorakhpur",
+    canonical: `${siteConfig.url}/seo-services-in-gorakhpur`,
   },
 };
 
@@ -39,24 +40,24 @@ export default function SeoServicesGorakhpur() {
   const seoSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Prism Web Studio - SEO Services in Gorakhpur",
+    name: `${siteConfig.name} - SEO Services in Gorakhpur`,
     description:
       "Premier Local SEO & Google Business Profile optimization agency helping Gorakhpur businesses rank #1 on Google Search & Google Maps.",
-    url: "https://prismwebstudio.in/seo-services-in-gorakhpur",
-    telephone: "+918601825502",
-    email: "business@mintx.online",
+    url: `${siteConfig.url}/seo-services-in-gorakhpur`,
+    telephone: siteConfig.phone.e164,
+    email: siteConfig.emails.business,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Civil Lines & Medical College Road Corridor",
-      addressLocality: "Gorakhpur",
-      addressRegion: "Uttar Pradesh",
-      postalCode: "273001",
-      addressCountry: "IN",
+      streetAddress: siteConfig.hq.streetAddress,
+      addressLocality: siteConfig.hq.addressLocality,
+      addressRegion: siteConfig.hq.addressRegion,
+      postalCode: siteConfig.hq.postalCode,
+      addressCountry: siteConfig.hq.addressCountry,
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 26.7606,
-      longitude: 83.3732,
+      latitude: Number(siteConfig.hq.latitude),
+      longitude: Number(siteConfig.hq.longitude),
     },
     areaServed: ["Gorakhpur", "Golghar", "Civil Lines", "Purvanchal"],
   };
@@ -129,11 +130,11 @@ export default function SeoServicesGorakhpur() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <a
-                href="tel:+918601825502"
+                href={`tel:${siteConfig.phone.e164}`}
                 className="w-full sm:w-auto px-8 py-4 bg-white border border-neutral-300 hover:border-neutral-950 text-neutral-900 font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-2"
               >
                 <Phone className="w-4 h-4 text-neutral-950" />
-                <span>Call: +91 86018 25502</span>
+                <span>Call: {siteConfig.phone.display}</span>
               </a>
             </div>
 
@@ -408,7 +409,7 @@ export default function SeoServicesGorakhpur() {
                 Hum aapse meeting kaise fix kar sakte hain?
               </h3>
               <p className="text-neutral-600 text-sm leading-relaxed">
-                Aap hume call ya WhatsApp kar sakte hain +91 86018 25502 par. Hamara representative aapke Gorakhpur office/shop par visit karke ya online Google Meet ke zariye detailed SEO proposal de sakta hai.
+                Aap hume call ya WhatsApp kar sakte hain {siteConfig.phone.display} par. Hamara representative aapke Gorakhpur office/shop par visit karke ya online Google Meet ke zariye detailed SEO proposal de sakta hai.
               </p>
             </div>
           </div>
@@ -432,11 +433,11 @@ export default function SeoServicesGorakhpur() {
               Claim Free SEO Audit
             </Link>
             <a
-              href="tel:+918601825502"
+              href={`tel:${siteConfig.phone.e164}`}
               className="w-full sm:w-auto px-8 py-4 bg-neutral-900 border border-neutral-700 hover:border-neutral-500 text-white font-bold rounded-lg shadow-lg transition flex items-center justify-center gap-2"
             >
               <Phone className="w-4 h-4 text-white" />
-              <span>Call +91 86018 25502</span>
+              <span>Call {siteConfig.phone.display}</span>
             </a>
           </div>
         </div>

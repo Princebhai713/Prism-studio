@@ -1,11 +1,13 @@
+import { siteConfig } from '@/lib/site-config';
+
 /**
  * Sends a transactional email using Brevo's REST API.
  * This approach is more reliable in serverless environments than the SDK.
  */
 export async function sendEmail({ to, subject, htmlContent }: { to: string | string[]; subject: string; htmlContent: string }) {
   const apiKey = process.env.BREVO_API_KEY;
-  const senderEmail = process.env.BREVO_SENDER_EMAIL || 'noreply@mintx.online';
-  const senderName = process.env.BREVO_SENDER_NAME || 'Prism Web Studio';
+  const senderEmail = process.env.BREVO_SENDER_EMAIL || siteConfig.emails.noreply;
+  const senderName = process.env.BREVO_SENDER_NAME || siteConfig.name;
 
   if (!apiKey) {
     console.warn('[Brevo Lib] WARNING: BREVO_API_KEY is missing. Skipping email dispatch.');

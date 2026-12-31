@@ -132,7 +132,7 @@ export function BlogPostClient({ post, relatedPosts }: { post: any; relatedPosts
 
   const htmlContent = rawHtml.replace(
     /<pre><code([^>]*)>([\s\S]*?)<\/code><\/pre>/g,
-    (_, attrs, code) => {
+    (_: string, attrs: string, code: string) => {
       const highlighted = code.replace(
         /(&quot;.*?&quot;|&#39;.*?&#39;|'[^']*'|"[^"]*")|\b(return|new|const|let|var|if|else|function)\b|\b(true|false|null|undefined)\b|(\.[a-zA-Z_$][\w$]*)|\b([a-zA-Z_$][\w$]*)(?=\s*\()/g,
         (match: string, str: string, kw: string, bool: string, prop: string, fn: string) => {
